@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import studio from "@/assets/studio.jpg";
 
 export function About() {
   return (
@@ -11,31 +12,26 @@ export function About() {
           transition={{ duration: 0.7 }}
           className="relative"
         >
-          <div
-            className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl"
-            style={{
-              background:
-                "linear-gradient(135deg, #EEF2FF 0%, #E0F2FE 60%, #F0FDFA 100%)",
-            }}
-          >
-            <div className="absolute inset-6 rounded-2xl border border-white/60 bg-white/40 backdrop-blur-sm" />
-            <div className="absolute bottom-8 left-8 right-8 space-y-2">
-              <div className="h-2 w-16 rounded-full bg-primary/70" />
-              <div className="h-8 w-3/4 rounded-lg bg-foreground/10" />
-              <div className="h-8 w-1/2 rounded-lg bg-foreground/10" />
-              <div className="mt-6 flex gap-2">
-                <span className="h-8 w-24 rounded-full bg-white/80" />
-                <span className="h-8 w-8 rounded-full bg-primary" />
-              </div>
-            </div>
-            <div className="absolute left-8 right-8 top-8 flex items-center justify-between">
-              <span className="rounded-full bg-white/80 px-3 py-1 text-xs font-medium">
-                Case study · 04
+          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl border border-border bg-surface">
+            <img
+              src={studio}
+              alt="A workspace with laptop, notebook and design books"
+              width={1400}
+              height={1000}
+              loading="lazy"
+              className="h-full w-full object-cover"
+            />
+            <div className="absolute left-6 right-6 top-6 flex items-center justify-between">
+              <span className="rounded-full bg-white/90 px-3 py-1 text-xs font-medium backdrop-blur">
+                The studio · 2026
               </span>
-              <span className="text-xs text-foreground/60">Vantarra Studio</span>
+              <span className="rounded-full bg-white/90 px-3 py-1 text-xs text-foreground/70 backdrop-blur">
+                Vantarra HQ
+              </span>
             </div>
           </div>
         </motion.div>
+
 
         <div className="flex flex-col justify-center">
           <span className="eyebrow">About</span>
