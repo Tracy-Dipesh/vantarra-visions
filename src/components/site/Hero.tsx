@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import studioPoster from "@/assets/studio.jpg";
+import { GlassSceneLazy } from "./GlassSceneLazy";
 
 // Lighter 720p source keeps the hero pixel-perfect on desktop while cutting
 // several MB off the first-view network cost vs. the 1080p variant.
@@ -149,6 +150,14 @@ export function Hero() {
               Explore our work
             </Link>
           </motion.div>
+        </div>
+
+        {/* Decorative 3D — desktop only, non-interactive so it never steals clicks from CTAs */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute right-[-6%] top-1/2 hidden h-[62vh] w-[46vw] max-w-[720px] -translate-y-1/2 opacity-90 lg:block"
+        >
+          <GlassSceneLazy variant="torus" className="h-full w-full" />
         </div>
       </div>
 
