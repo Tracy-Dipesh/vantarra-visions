@@ -1,35 +1,71 @@
 import { motion } from "framer-motion";
 import { Link } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
 import studioPoster from "@/assets/studio.jpg";
 
+// Lighter 720p source keeps the hero pixel-perfect on desktop while cutting
+// several MB off the first-view network cost vs. the 1080p variant.
+const VIDEO_SRC =
+  "https://videos.pexels.com/video-files/3129671/3129671-hd_1280_720_25fps.mp4";
+
 export function Hero() {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [showVideo, setShowVideo] = useState(false);
+
+  useEffect(() => {
+    // Skip video entirely for reduced-motion users, small screens, or slow
+    // connections. Poster image alone still looks premium and saves bandwidth.
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const small = window.matchMedia("(max-width: 640px)").matches;
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    const slow = conn?.saveData || (conn?.effectiveType && /2g|3g/.test(conn.effectiveType));
+    if (reduce || small || slow) return;
+
+    // Defer to after first paint so the LCP text isn't blocked by the video fetch.
+    const attach = () => setShowVideo(true);
+    const w = window as Window & { requestIdleCallback?: (cb: () => void) => number };
+    const id = w.requestIdleCallback
+      ? w.requestIdleCallback(attach)
+      : window.setTimeout(attach, 300);
+    return () => {
+      const winIdle = window as unknown as { cancelIdleCallback?: (id: number) => void };
+      if (winIdle.cancelIdleCallback) winIdle.cancelIdleCallback(id as number);
+      else window.clearTimeout(id as number);
+    };
+
+  }, []);
+
   return (
     <section
       id="top"
       className="relative isolate w-full overflow-hidden"
       aria-label="Vantarra Technologies — building websites that grow businesses"
     >
-      {/* Video background — full-bleed */}
-      <div className="absolute inset-0 -z-20">
-        <video
-          className="absolute inset-0 h-full w-full object-cover"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          poster={studioPoster}
+      {/* Poster + optional video, full-bleed */}
+      <div className="absolute inset-0 -z-20 bg-slate-950">
+        <img
+          src={studioPoster}
+          alt=""
           aria-hidden="true"
-        >
-          <source
-            src="https://videos.pexels.com/video-files/3129671/3129671-hd_1920_1080_25fps.mp4"
-            type="video/mp4"
-          />
-          <source
-            src="https://videos.pexels.com/video-files/6774634/6774634-hd_1920_1080_25fps.mp4"
-            type="video/mp4"
-          />
-        </video>
+          fetchPriority="high"
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        {showVideo && (
+          <video
+            ref={videoRef}
+            className="absolute inset-0 h-full w-full object-cover"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="none"
+            poster={studioPoster}
+            aria-hidden="true"
+          >
+            <source src={VIDEO_SRC} type="video/mp4" />
+          </video>
+        )}
       </div>
 
       {/* Readability overlays — layered for depth + contrast at every size */}
@@ -57,7 +93,6 @@ export function Hero() {
             "radial-gradient(75% 60% at 15% 30%, rgba(37,99,235,0.28) 0%, transparent 60%), radial-gradient(60% 55% at 88% 82%, rgba(20,184,166,0.26) 0%, transparent 60%)",
         }}
       />
-      {/* Vignette */}
       <div
         aria-hidden
         className="absolute inset-0 -z-10"
@@ -117,7 +152,6 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Scroll cue */}
       <div
         aria-hidden
         className="pointer-events-none absolute bottom-6 left-1/2 hidden -translate-x-1/2 items-center gap-2 text-[11px] uppercase tracking-[0.3em] text-white/60 sm:flex"
