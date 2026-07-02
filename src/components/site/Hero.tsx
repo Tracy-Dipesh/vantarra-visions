@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import studioPoster from "@/assets/studio.jpg";
+import { GlassSceneLazy } from "./GlassSceneLazy";
 
 // Lighter 720p source keeps the hero pixel-perfect on desktop while cutting
 // several MB off the first-view network cost vs. the 1080p variant.
