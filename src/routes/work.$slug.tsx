@@ -85,40 +85,32 @@ function CaseStudy() {
             className="relative overflow-hidden rounded-3xl border border-border shadow-[0_40px_100px_-40px_rgba(17,24,39,0.35)]"
             style={{ background: p.cover }}
           >
-            <div className="aspect-[16/9] p-10 sm:p-16">
-              <div className="grid h-full grid-cols-6 gap-4">
-                <div className="col-span-4 rounded-2xl bg-white/80 p-8 backdrop-blur">
-                  <div className="h-3 w-20 rounded bg-primary/70" />
-                  <div className="mt-6 h-8 w-4/5 rounded bg-foreground/85" />
-                  <div className="mt-3 h-8 w-3/5 rounded bg-foreground/80" />
-                  <div className="mt-8 space-y-3">
-                    <div className="h-3 w-full rounded bg-foreground/15" />
-                    <div className="h-3 w-5/6 rounded bg-foreground/15" />
-                    <div className="h-3 w-4/6 rounded bg-foreground/15" />
-                  </div>
-                  <div className="mt-8 flex gap-3">
-                    <span className="h-10 w-32 rounded-full bg-primary" />
-                    <span className="h-10 w-28 rounded-full border border-foreground/20 bg-white" />
-                  </div>
-                </div>
-                <div className="col-span-2 space-y-4">
-                  <div className="h-1/2 rounded-2xl bg-white/85 p-5">
-                    <div className="h-2.5 w-12 rounded bg-teal" />
-                    <div className="mt-3 h-5 w-24 rounded bg-foreground/80" />
-                    <div className="mt-4 h-24 rounded-xl bg-teal/20" />
-                  </div>
-                  <div className="h-[calc(50%-1rem)] rounded-2xl bg-white/85 p-5">
-                    <div className="h-2.5 w-16 rounded bg-primary/70" />
-                    <div className="mt-3 flex items-end gap-1.5">
-                      {[60, 30, 80, 45, 90, 55, 70].map((h, i) => (
-                        <span key={i} className="w-2.5 rounded-t bg-primary" style={{ height: h }} />
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
+            <div className="flex items-center gap-1.5 border-b border-black/5 bg-white/70 px-5 py-3 backdrop-blur">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#EF4444]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#F59E0B]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#10B981]" />
+              {p.liveUrl && (
+                <span className="ml-3 flex items-center gap-1.5 truncate rounded-md bg-white px-2.5 py-1 text-[11px] text-muted-foreground">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                  {p.liveUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+                </span>
+              )}
+            </div>
+            <div className="relative aspect-[16/9] overflow-hidden bg-white">
+              {p.preview ? (
+                <img
+                  src={p.preview}
+                  alt={`${p.name} — live website preview`}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover object-top"
+                />
+              ) : (
+                <div className="p-10 sm:p-16" />
+              )}
             </div>
           </div>
+
         </section>
 
         {/* Details */}
