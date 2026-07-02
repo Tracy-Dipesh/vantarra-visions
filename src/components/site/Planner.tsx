@@ -33,7 +33,7 @@ export function Planner() {
     step === 4;
 
   return (
-    <section id="contact" className="relative overflow-hidden border-t border-border py-28 sm:py-36">
+    <section id="contact" className="relative overflow-hidden py-20 sm:py-24">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10"
@@ -44,20 +44,13 @@ export function Planner() {
       />
       <div className="container-narrow grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
         <div>
-          <span className="eyebrow">Let's talk</span>
-          <h2 className="mt-4 text-balance text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">
-            Plan your project.
-          </h2>
-          <p className="mt-6 max-w-md text-[17px] leading-relaxed text-muted-foreground">
-            Four small steps. Two minutes of your time. We'll get back with a
-            thoughtful reply — never a generic pitch deck.
-          </p>
-          <div className="mt-10 space-y-3 text-sm">
-            <p className="text-muted-foreground">Or write us directly:</p>
+          <div className="space-y-3 text-sm">
+            <p className="text-muted-foreground">Prefer email? Write us directly:</p>
             <a href="mailto:hello@vantarra.tech" className="text-lg font-medium text-foreground underline underline-offset-4">
               hello@vantarra.tech
             </a>
           </div>
+
         </div>
 
         <div className="relative">
