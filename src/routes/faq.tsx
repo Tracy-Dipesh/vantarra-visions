@@ -19,9 +19,9 @@ export const Route = createFileRoute("/faq")({
         content:
           "Common questions about hiring Vantarra for web development, software, mobile apps and cybersecurity.",
       },
-      { property: "og:url", content: "/faq" },
+      { property: "og:url", content: "https://vantarra.com/faq" },
     ],
-    links: [{ rel: "canonical", href: "/faq" }],
+    links: [{ rel: "canonical", href: "https://vantarra.com/faq" }],
   }),
   component: FAQPage,
 });
