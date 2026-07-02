@@ -1,12 +1,15 @@
-import { motion } from "framer-motion";
 import { Outlet, useRouterState } from "@tanstack/react-router";
 import { useEffect } from "react";
 
 /**
- * Cross-fades each route in. We intentionally do NOT use <AnimatePresence>:
- * on hard reload the exiting child can linger and make the previous page
- * appear to "stick" for a beat. Keying a single motion.div on pathname
- * remounts the tree cleanly and animates only the incoming page.
+ * Plain <Outlet /> with scroll-to-top on route change.
+ *
+ * We removed the framer-motion cross-fade: keying a motion wrapper on
+ * pathname caused the previous route's DOM to stay visible for one paint
+ * on the very first navigation after a hard reload (the old tree hadn't
+ * unmounted before the new one animated in from opacity:0). Snap-swapping
+ * routes is the reliable fix; add transitions back later at the route
+ * level, not around <Outlet />.
  */
 export function PageTransition() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -17,14 +20,5 @@ export function PageTransition() {
     }
   }, [pathname]);
 
-  return (
-    <motion.div
-      key={pathname}
-      initial={{ opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-    >
-      <Outlet />
-    </motion.div>
-  );
+  return <Outlet />;
 }
