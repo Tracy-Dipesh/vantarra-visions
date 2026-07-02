@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import { Hero3D } from "./Hero3D";
+import { Link } from "@tanstack/react-router";
+import { Hero3DLazy } from "./Hero3DLazy";
 
 export function Hero() {
   return (
