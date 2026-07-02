@@ -86,19 +86,14 @@ export function Nav() {
               to={l.to}
               className={`relative rounded-full px-4 py-2 text-[13px] font-medium tracking-[-0.005em] transition-colors ${
                 light
-                  ? "text-white/80 hover:text-white"
-                  : "text-foreground/75 hover:text-foreground"
+                  ? "text-white/80 hover:text-white data-[status=active]:bg-white/15 data-[status=active]:text-white data-[status=active]:ring-1 data-[status=active]:ring-inset data-[status=active]:ring-white/20"
+                  : "text-foreground/75 hover:text-foreground data-[status=active]:bg-foreground data-[status=active]:text-background"
               }`}
-              activeProps={{
-                className: light
-                  ? "!bg-white/15 !text-white ring-1 ring-inset ring-white/20"
-                  : "!bg-foreground !text-background",
-              }}
             >
-
               {l.label}
             </Link>
           ))}
+
         </nav>
 
         {/* CTA */}
