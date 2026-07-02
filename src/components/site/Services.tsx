@@ -15,6 +15,7 @@ const services = [
   { icon: Palette, title: "UI/UX Design", desc: "Product design that raises the bar without overengineering it.", tech: ["Figma", "Framer", "Design tokens"], benefit: "Interfaces users actually enjoy." },
   { icon: PlugZap, title: "API Development", desc: "Well-typed APIs, documented and tested from day one.", tech: ["tRPC", "GraphQL", "OpenAPI"], benefit: "APIs your future engineers won't hate." },
   { icon: Sparkles, title: "AI Integration", desc: "Practical AI features — chat, search, drafting, automation.", tech: ["OpenAI", "Vercel AI", "Embeddings"], benefit: "AI that solves a real job, not a demo." },
+  { icon: Bot, title: "AI Automations", desc: "Custom agents and workflows that take manual work off your team — lead routing, support triage, reporting, and internal ops.", tech: ["n8n", "LangChain", "Zapier"], benefit: "Hours back every week, on autopilot." },
   { icon: Wrench, title: "Website Maintenance", desc: "Ongoing improvements, monitoring, and content updates.", tech: ["Sentry", "Vercel", "Playwright"], benefit: "Someone senior on-call for your site." },
   { icon: Search, title: "SEO Optimization", desc: "Technical SEO, content structure, and Core Web Vitals.", tech: ["Lighthouse", "Schema.org", "Ahrefs"], benefit: "Rank for what you actually sell." },
   { icon: Cloud, title: "Cloud Deployment", desc: "Reliable infra on Vercel, AWS, or Cloudflare.", tech: ["Vercel", "AWS", "Cloudflare"], benefit: "Deploy on Friday. Sleep on Saturday." },
