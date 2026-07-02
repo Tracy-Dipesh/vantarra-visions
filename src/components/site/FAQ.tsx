@@ -47,17 +47,14 @@ function Item({ q, a }: { q: string; a: string }) {
 
 export function FAQ() {
   return (
-    <section id="faq" className="container-narrow py-28 sm:py-36">
-      <div className="grid gap-16 lg:grid-cols-[1fr_1.4fr] lg:gap-24">
-        <div>
-          <span className="eyebrow">FAQ</span>
-          <h2 className="mt-4 text-balance text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">
-            The questions we hear most.
-          </h2>
-          <p className="mt-6 text-muted-foreground">
-            Don't see yours? <a href="#contact" className="text-foreground underline underline-offset-4">Ask us directly.</a>
-          </p>
-        </div>
+    <section id="faq" className="container-narrow py-20 sm:py-24">
+      <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
+        <p className="text-[15px] text-muted-foreground">
+          Don't see yours?{" "}
+          <a href="#contact" className="text-foreground underline underline-offset-4">
+            Ask us directly.
+          </a>
+        </p>
         <div className="border-t border-border">
           {faqs.map((f) => <Item key={f.q} {...f} />)}
         </div>
@@ -65,3 +62,4 @@ export function FAQ() {
     </section>
   );
 }
+

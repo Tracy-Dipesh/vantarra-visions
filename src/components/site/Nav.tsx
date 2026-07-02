@@ -40,8 +40,9 @@ export function Nav() {
           className={`group flex items-center gap-2.5 rounded-full py-2 pl-2 pr-4 backdrop-blur-xl transition-all ${
             light
               ? "border border-white/15 bg-white/10 text-white shadow-[0_10px_40px_-20px_rgba(0,0,0,0.5)]"
-              : "border border-border bg-card/85 text-foreground shadow-[0_10px_40px_-24px_rgba(17,24,39,0.35)]"
+              : "border border-foreground/10 bg-background/90 text-foreground shadow-[0_10px_40px_-20px_rgba(17,24,39,0.25)]"
           }`}
+
         >
           <span
             aria-hidden
@@ -75,8 +76,9 @@ export function Nav() {
           className={`hidden items-center gap-0.5 rounded-full p-1.5 backdrop-blur-xl md:flex ${
             light
               ? "border border-white/15 bg-white/10 shadow-[0_10px_40px_-20px_rgba(0,0,0,0.5)]"
-              : "border border-border bg-card/85 shadow-[0_10px_40px_-24px_rgba(17,24,39,0.35)]"
+              : "border border-foreground/10 bg-background/90 shadow-[0_10px_40px_-20px_rgba(17,24,39,0.25)]"
           }`}
+
         >
           {links.map((l) => (
             <Link
