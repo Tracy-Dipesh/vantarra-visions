@@ -19,9 +19,9 @@ export const Route = createFileRoute("/process")({
         content:
           "A calm, opinionated process for building high-performance web, software and cybersecurity products.",
       },
-      { property: "og:url", content: "/process" },
+      { property: "og:url", content: "https://vantarra.com/process" },
     ],
-    links: [{ rel: "canonical", href: "/process" }],
+    links: [{ rel: "canonical", href: "https://vantarra.com/process" }],
   }),
   component: ProcessPage,
 });

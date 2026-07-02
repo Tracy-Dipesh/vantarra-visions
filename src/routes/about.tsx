@@ -23,9 +23,9 @@ export const Route = createFileRoute("/about")({
         content:
           "A senior team of designers, engineers and cybersecurity experts building high-performance digital products.",
       },
-      { property: "og:url", content: "/about" },
+      { property: "og:url", content: "https://vantarra.com/about" },
     ],
-    links: [{ rel: "canonical", href: "/about" }],
+    links: [{ rel: "canonical", href: "https://vantarra.com/about" }],
   }),
   component: AboutPage,
 });

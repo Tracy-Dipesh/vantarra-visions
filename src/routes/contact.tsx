@@ -25,9 +25,9 @@ export const Route = createFileRoute("/contact")({
         content:
           "Plan your website, app, software or security project with Vantarra. Reply within one business day.",
       },
-      { property: "og:url", content: "/contact" },
+      { property: "og:url", content: "https://vantarra.com/contact" },
     ],
-    links: [{ rel: "canonical", href: "/contact" }],
+    links: [{ rel: "canonical", href: "https://vantarra.com/contact" }],
   }),
   component: ContactPage,
 });

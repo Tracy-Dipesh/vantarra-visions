@@ -27,9 +27,9 @@ export const Route = createFileRoute("/services")({
         content:
           "Websites, custom software, mobile apps, SaaS, e-commerce, AI, cloud, cybersecurity and marketing — one senior team.",
       },
-      { property: "og:url", content: "/services" },
+      { property: "og:url", content: "https://vantarra.com/services" },
     ],
-    links: [{ rel: "canonical", href: "/services" }],
+    links: [{ rel: "canonical", href: "https://vantarra.com/services" }],
   }),
   component: ServicesPage,
 });

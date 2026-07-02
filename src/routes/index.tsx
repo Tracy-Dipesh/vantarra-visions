@@ -29,7 +29,7 @@ export const Route = createFileRoute("/")({
         content:
           "Premium web development, custom software, mobile apps, SaaS, e-commerce, AI and cybersecurity — engineered for growth.",
       },
-      { property: "og:url", content: "/" },
+      { property: "og:url", content: "https://vantarra.com/" },
       { name: "twitter:title", content: "Vantarra Technologies — Web & Software Development" },
       {
         name: "twitter:description",
@@ -37,7 +37,7 @@ export const Route = createFileRoute("/")({
           "Websites, custom software, mobile apps, e-commerce, SaaS, AI & cybersecurity for ambitious teams.",
       },
     ],
-    links: [{ rel: "canonical", href: "/" }],
+    links: [{ rel: "canonical", href: "https://vantarra.com/" }],
     scripts: [
       {
         type: "application/ld+json",

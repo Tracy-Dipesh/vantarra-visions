@@ -24,9 +24,9 @@ export const Route = createFileRoute("/work/")({
         content:
           "Case studies of websites, SaaS, e-commerce and mobile apps built by Vantarra Technologies.",
       },
-      { property: "og:url", content: "/work" },
+      { property: "og:url", content: "https://vantarra.com/work" },
     ],
-    links: [{ rel: "canonical", href: "/work" }],
+    links: [{ rel: "canonical", href: "https://vantarra.com/work" }],
   }),
   component: WorkIndex,
 });

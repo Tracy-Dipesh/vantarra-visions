@@ -119,8 +119,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@context": "https://schema.org",
           "@type": "Organization",
           name: "Vantarra Technologies",
-          url: "/",
-          logo: "/favicon.ico",
+          url: "https://vantarra.com",
+          logo: "https://vantarra.com/favicon.ico",
           description:
             "Premium web development, custom software, mobile app, and cybersecurity company helping businesses launch and scale digital products.",
           sameAs: [
