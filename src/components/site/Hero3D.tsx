@@ -328,7 +328,6 @@ function Scene() {
         global
         polar={[-0.15, 0.15]}
         azimuth={[-0.35, 0.35]}
-        config={{ mass: 2, tension: 220, friction: 30 }}
         snap
       >
         <group>
