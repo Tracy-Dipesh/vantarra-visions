@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import {
   Code2, Layers, ShoppingBag, Cloud, Smartphone, Boxes,
   Palette, PlugZap, Sparkles, Wrench, Search, Server,
+  Megaphone, LineChart, Share2, PenTool, Mail, ShieldCheck,
 } from "lucide-react";
 
 const services = [
@@ -17,7 +18,14 @@ const services = [
   { icon: Wrench, title: "Website Maintenance", desc: "Ongoing improvements, monitoring, and content updates.", tech: ["Sentry", "Vercel", "Playwright"], benefit: "Someone senior on-call for your site." },
   { icon: Search, title: "SEO Optimization", desc: "Technical SEO, content structure, and Core Web Vitals.", tech: ["Lighthouse", "Schema.org", "Ahrefs"], benefit: "Rank for what you actually sell." },
   { icon: Cloud, title: "Cloud Deployment", desc: "Reliable infra on Vercel, AWS, or Cloudflare.", tech: ["Vercel", "AWS", "Cloudflare"], benefit: "Deploy on Friday. Sleep on Saturday." },
+  { icon: Megaphone, title: "Digital Marketing", desc: "Full-funnel growth — paid, organic, lifecycle — measured end to end.", tech: ["Google Ads", "Meta Ads", "GA4"], benefit: "Marketing that ties spend to revenue." },
+  { icon: LineChart, title: "Performance Marketing", desc: "Paid acquisition across search, social, and programmatic — built to scale.", tech: ["Google Ads", "LinkedIn", "TikTok"], benefit: "Lower CAC, higher ROAS, every month." },
+  { icon: Share2, title: "Social Media Management", desc: "Editorial calendars, creative production, and community that compounds.", tech: ["Instagram", "LinkedIn", "X"], benefit: "A feed that looks like your brand, not a template." },
+  { icon: PenTool, title: "Content & Branding", desc: "Brand systems, copy, and content that sound like you — and convert.", tech: ["Brand kit", "Notion", "Webflow"], benefit: "A story worth clicking on." },
+  { icon: Mail, title: "Email & Lifecycle", desc: "Onboarding, nurture, and retention flows that keep customers around.", tech: ["Klaviyo", "Resend", "Customer.io"], benefit: "Revenue from customers you already earned." },
+  { icon: ShieldCheck, title: "Analytics & CRO", desc: "Tracking, dashboards, and experiments that make growth decisions obvious.", tech: ["GA4", "PostHog", "Segment"], benefit: "Decisions backed by data, not vibes." },
 ];
+
 
 export function Services() {
   return (
