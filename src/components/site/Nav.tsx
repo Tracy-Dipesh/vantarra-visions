@@ -148,36 +148,81 @@ export function Nav() {
 
       {/* Mobile drawer */}
       {open && (
-        <motion.div
-          initial={{ opacity: 0, y: -8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.2 }}
-          className="mx-4 mt-3 overflow-hidden rounded-3xl border border-border bg-background/95 shadow-[0_30px_80px_-30px_rgba(17,24,39,0.4)] backdrop-blur-xl md:hidden"
-        >
-          <ul className="flex flex-col p-2">
-            {links.map((l) => (
-              <li key={l.to}>
-                <Link
-                  onClick={() => setOpen(false)}
-                  to={l.to}
-                  className="block rounded-2xl px-4 py-3.5 text-[15px] font-medium text-foreground hover:bg-surface"
+        <>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => setOpen(false)}
+            className="fixed inset-0 -z-[1] bg-slate-950/40 backdrop-blur-sm md:hidden"
+            aria-hidden
+          />
+          <motion.div
+            initial={{ opacity: 0, y: -12, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="mx-4 mt-3 overflow-hidden rounded-[28px] border border-border bg-background/95 shadow-[0_30px_80px_-30px_rgba(17,24,39,0.45)] backdrop-blur-xl md:hidden"
+          >
+            <div className="flex items-center justify-between border-b border-border/60 px-5 py-3">
+              <span className="text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground">
+                Menu
+              </span>
+              <span className="text-[11px] text-muted-foreground/70">
+                Vantarra
+              </span>
+            </div>
+            <ul className="flex flex-col p-2">
+              {links.map((l, i) => (
+                <motion.li
+                  key={l.to}
+                  initial={{ opacity: 0, x: -6 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.25, delay: 0.05 + i * 0.04 }}
                 >
-                  {l.label}
-                </Link>
-              </li>
-            ))}
-            <li className="p-2 pt-3">
+                  <Link
+                    onClick={() => setOpen(false)}
+                    to={l.to}
+                    className="group flex items-center justify-between rounded-2xl px-4 py-3.5 text-[15px] font-medium text-foreground transition-colors hover:bg-surface data-[status=active]:bg-surface"
+                  >
+                    <span className="flex items-center gap-3">
+                      <span className="text-[11px] font-mono text-muted-foreground/60">
+                        0{i + 1}
+                      </span>
+                      {l.label}
+                    </span>
+                    <span
+                      aria-hidden
+                      className="translate-x-0 text-muted-foreground opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100"
+                    >
+                      →
+                    </span>
+                  </Link>
+                </motion.li>
+              ))}
+            </ul>
+            <div className="border-t border-border/60 p-4">
               <Link
                 onClick={() => setOpen(false)}
                 to="/contact"
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 py-3 text-sm font-medium text-background"
+                className="group flex w-full items-center justify-between gap-2 rounded-full bg-foreground py-2.5 pl-5 pr-2 text-sm font-medium text-background"
               >
-                Start a project <span aria-hidden>→</span>
+                Start a project
+                <span
+                  aria-hidden
+                  className="grid h-8 w-8 place-items-center rounded-full bg-background text-foreground transition-transform group-hover:translate-x-0.5"
+                >
+                  →
+                </span>
               </Link>
-            </li>
-          </ul>
-        </motion.div>
+              <p className="mt-3 text-center text-[11px] text-muted-foreground">
+                hello@vantarra.tech
+              </p>
+            </div>
+          </motion.div>
+        </>
       )}
+
     </motion.header>
   );
 }
