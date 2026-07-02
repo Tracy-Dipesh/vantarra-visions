@@ -329,7 +329,7 @@ function Scene() {
         polar={[-0.15, 0.15]}
         azimuth={[-0.35, 0.35]}
         config={{ mass: 2, tension: 220, friction: 30 }}
-        snap={{ mass: 3, tension: 200, friction: 40 }}
+        snap
       >
         <group>
           <Laptop />
