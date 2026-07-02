@@ -6,55 +6,44 @@ import { projects, type Project } from "@/lib/projects";
 const categories = ["All", "Web", "SaaS", "E-commerce", "Mobile"] as const;
 
 function BrowserFrame({ project }: { project: Project }) {
+  const host = project.liveUrl ? project.liveUrl.replace(/^https?:\/\//, "").replace(/\/$/, "") : `${project.slug}.com`;
   return (
     <div
       className="relative overflow-hidden rounded-2xl border border-border shadow-[0_30px_80px_-40px_rgba(17,24,39,0.35)]"
       style={{ background: project.cover }}
     >
-      <div className="flex items-center gap-1.5 border-b border-black/5 bg-white/60 px-4 py-3 backdrop-blur">
+      <div className="flex items-center gap-1.5 border-b border-black/5 bg-white/70 px-4 py-3 backdrop-blur">
         <span className="h-2.5 w-2.5 rounded-full bg-[#EF4444]" />
         <span className="h-2.5 w-2.5 rounded-full bg-[#F59E0B]" />
         <span className="h-2.5 w-2.5 rounded-full bg-[#10B981]" />
-        <span className="ml-3 truncate rounded-md bg-white px-2 py-1 text-[11px] text-muted-foreground">
-          {project.slug}.com
+        <span className="ml-3 flex items-center gap-1.5 truncate rounded-md bg-white px-2.5 py-1 text-[11px] text-muted-foreground">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> {host}
         </span>
       </div>
-      <div className="relative aspect-[16/10] p-8">
-        <div className="grid h-full grid-cols-6 gap-3">
-          <div className="col-span-4 rounded-xl bg-white/70 p-5 backdrop-blur">
-            <div className="h-3 w-20 rounded bg-primary/70" />
-            <div className="mt-4 h-6 w-3/4 rounded bg-foreground/80" />
-            <div className="mt-2 h-6 w-1/2 rounded bg-foreground/70" />
-            <div className="mt-6 space-y-2">
-              <div className="h-2 w-full rounded bg-foreground/15" />
-              <div className="h-2 w-5/6 rounded bg-foreground/15" />
-              <div className="h-2 w-4/6 rounded bg-foreground/15" />
+      <div className="relative aspect-[16/10] overflow-hidden bg-white">
+        {project.preview ? (
+          <img
+            src={project.preview}
+            alt={`${project.name} — live website preview`}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover object-top"
+          />
+        ) : (
+          <div className="grid h-full grid-cols-6 gap-3 p-8">
+            <div className="col-span-4 rounded-xl bg-white/70 p-5 backdrop-blur">
+              <div className="h-3 w-20 rounded bg-primary/70" />
+              <div className="mt-4 h-6 w-3/4 rounded bg-foreground/80" />
+              <div className="mt-2 h-6 w-1/2 rounded bg-foreground/70" />
             </div>
-            <div className="mt-6 flex gap-2">
-              <span className="h-8 w-28 rounded-full bg-primary" />
-              <span className="h-8 w-24 rounded-full border border-foreground/20 bg-white" />
-            </div>
+            <div className="col-span-2 rounded-xl bg-white/80" />
           </div>
-          <div className="col-span-2 space-y-3">
-            <div className="h-1/2 rounded-xl bg-white/80 p-4">
-              <div className="h-2 w-10 rounded bg-teal" />
-              <div className="mt-2 h-4 w-20 rounded bg-foreground/80" />
-              <div className="mt-3 h-16 rounded-lg bg-teal/20" />
-            </div>
-            <div className="h-[calc(50%-0.75rem)] rounded-xl bg-white/80 p-4">
-              <div className="h-2 w-16 rounded bg-primary/70" />
-              <div className="mt-2 flex items-end gap-1">
-                {[60, 30, 80, 45, 90, 55].map((h, i) => (
-                  <span key={i} className="w-2 rounded-t bg-primary" style={{ height: h }} />
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
+        )}
       </div>
     </div>
   );
 }
+
 
 export function Portfolio() {
   const [cat, setCat] = useState<(typeof categories)[number]>("All");
