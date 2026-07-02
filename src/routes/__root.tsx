@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { PageTransition } from "../components/site/PageTransition";
+import { Cursor } from "../components/site/Cursor";
 
 
 function NotFoundComponent() {
@@ -138,6 +139,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* PageTransition wraps <Outlet /> for smooth cross-fades between routes. */}
       <PageTransition />
+      <Cursor />
     </QueryClientProvider>
   );
 }
