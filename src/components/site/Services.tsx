@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import {
   Code2, Layers, ShoppingBag, Cloud, Smartphone, Boxes,
   Palette, PlugZap, Sparkles, Wrench, Search, Server,
-  Megaphone, LineChart, Share2, PenTool, Mail, ShieldCheck,
+  Megaphone, LineChart, Share2, PenTool, Mail, ShieldCheck, Bot,
 } from "lucide-react";
 
 const services = [
