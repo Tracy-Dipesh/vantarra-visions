@@ -10,47 +10,74 @@ const links = [
   { to: "/faq", label: "FAQ" },
 ] as const;
 
-function Monogram({ light }: { light: boolean }) {
-  // Bespoke V mark — sharp geometric wedge with an accent spark
+function LogoMark({ light }: { light: boolean }) {
   return (
     <span
       aria-hidden
-      className="relative grid h-9 w-9 place-items-center overflow-hidden rounded-[12px]"
+      className="relative grid h-10 w-10 place-items-center overflow-hidden rounded-[14px]"
       style={{
         background: light
-          ? "linear-gradient(140deg, rgba(255,255,255,0.22), rgba(255,255,255,0.06))"
-          : "linear-gradient(140deg, #0B1220, #111827)",
+          ? "linear-gradient(140deg, rgba(255,255,255,0.28), rgba(255,255,255,0.04))"
+          : "linear-gradient(140deg, #0A0F1E 0%, #131C33 100%)",
         boxShadow: light
-          ? "inset 0 1px 0 rgba(255,255,255,0.35), inset 0 0 0 1px rgba(255,255,255,0.18)"
-          : "inset 0 1px 0 rgba(255,255,255,0.06), inset 0 0 0 1px rgba(255,255,255,0.04)",
+          ? "inset 0 1px 0 rgba(255,255,255,0.5), inset 0 0 0 1px rgba(255,255,255,0.18), 0 8px 24px -12px rgba(0,0,0,0.5)"
+          : "inset 0 1px 0 rgba(255,255,255,0.08), inset 0 0 0 1px rgba(255,255,255,0.05), 0 8px 24px -12px rgba(15,23,42,0.35)",
       }}
     >
-      {/* animated conic accent */}
-      <span
+      {/* rotating conic aura */}
+      <motion.span
         aria-hidden
-        className="absolute -inset-4 opacity-70 blur-[10px]"
+        className="absolute -inset-6 opacity-80 blur-[12px]"
         style={{
           background:
-            "conic-gradient(from 140deg at 50% 50%, rgba(37,99,235,0.55), rgba(20,184,166,0.35), rgba(37,99,235,0) 60%)",
+            "conic-gradient(from 0deg at 50% 50%, rgba(56,189,248,0.55), rgba(20,184,166,0.35), rgba(37,99,235,0.55), rgba(56,189,248,0.55))",
+        }}
+        animate={{ rotate: 360 }}
+        transition={{ duration: 18, ease: "linear", repeat: Infinity }}
+      />
+      {/* inner plate */}
+      <span
+        className="absolute inset-[3px] rounded-[11px]"
+        style={{
+          background: light
+            ? "linear-gradient(160deg, rgba(15,23,42,0.85), rgba(15,23,42,0.6))"
+            : "linear-gradient(160deg, #0B1226, #0F172A)",
+          boxShadow:
+            "inset 0 1px 0 rgba(255,255,255,0.08), inset 0 -1px 0 rgba(0,0,0,0.3)",
         }}
       />
-      <svg viewBox="0 0 24 24" className="relative h-5 w-5">
+      <svg viewBox="0 0 28 28" className="relative h-[22px] w-[22px]">
         <defs>
-          <linearGradient id="vgrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#7DD3FC" />
-            <stop offset="55%" stopColor="#FFFFFF" />
+          <linearGradient id="vgrad2" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#93C5FD" />
+            <stop offset="50%" stopColor="#F8FAFC" />
             <stop offset="100%" stopColor="#5EEAD4" />
           </linearGradient>
+          <linearGradient id="vgrad3" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.6" />
+            <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+          </linearGradient>
         </defs>
+        {/* main V wedge */}
         <path
-          d="M3.5 4.2 L11.2 20 c0.35 0.72 1.4 0.72 1.75 0 L20.5 4.2"
+          d="M4 5.5 L13 22.5 c0.4 0.75 1.5 0.75 1.9 0 L24 5.5"
           fill="none"
-          stroke="url(#vgrad)"
-          strokeWidth="2.4"
+          stroke="url(#vgrad2)"
+          strokeWidth="2.6"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        <circle cx="19.5" cy="5.2" r="1.35" fill="#14B8A6" />
+        {/* highlight stroke */}
+        <path
+          d="M4 5.5 L13 22.5"
+          fill="none"
+          stroke="url(#vgrad3)"
+          strokeWidth="1"
+          strokeLinecap="round"
+        />
+        {/* accent orb */}
+        <circle cx="23" cy="6.4" r="1.7" fill="#14B8A6" />
+        <circle cx="23" cy="6.4" r="1.7" fill="none" stroke="#5EEAD4" strokeOpacity="0.4" strokeWidth="0.6" />
       </svg>
     </span>
   );
@@ -70,12 +97,11 @@ export function Nav() {
 
   const light = pathname === "/" && !scrolled;
 
-  const pillBase =
-    "backdrop-blur-2xl transition-all duration-500 ease-out";
+  const pillBase = "backdrop-blur-2xl transition-all duration-500 ease-out";
   const pillLight =
-    "border border-white/15 bg-white/8 shadow-[0_20px_60px_-30px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.18)]";
+    "border border-white/15 bg-white/[0.08] shadow-[0_20px_60px_-30px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.22)]";
   const pillDark =
-    "border border-black/[0.06] bg-white/85 shadow-[0_20px_60px_-30px_rgba(15,23,42,0.25),inset_0_1px_0_rgba(255,255,255,0.9)]";
+    "border border-black/[0.06] bg-white/85 shadow-[0_20px_60px_-30px_rgba(15,23,42,0.28),inset_0_1px_0_rgba(255,255,255,0.9)]";
 
   return (
     <motion.header
@@ -88,22 +114,28 @@ export function Nav() {
         {/* Logo pill */}
         <Link
           to="/"
-          aria-label="Vantarra home"
-          className={`group flex items-center gap-2.5 rounded-full py-1.5 pl-1.5 pr-4 ${pillBase} ${
+          aria-label="Vantarra Technologies — home"
+          className={`group flex items-center gap-3 rounded-full py-1.5 pl-1.5 pr-4 ${pillBase} ${
             light ? pillLight + " text-white" : pillDark + " text-foreground"
           }`}
         >
-          <Monogram light={light} />
-          <span className="flex flex-col leading-none">
-            <span className="text-[14px] font-semibold tracking-[-0.02em]">
+          <LogoMark light={light} />
+          <span className="flex items-baseline gap-2 leading-none">
+            <span className="text-[15px] font-semibold tracking-[-0.025em]">
               Vantarra
             </span>
             <span
-              className={`mt-0.5 text-[9.5px] font-medium uppercase tracking-[0.18em] ${
-                light ? "text-white/55" : "text-muted-foreground"
+              aria-hidden
+              className={`hidden h-3 w-px sm:inline-block ${
+                light ? "bg-white/25" : "bg-foreground/15"
+              }`}
+            />
+            <span
+              className={`hidden text-[10px] font-medium uppercase tracking-[0.22em] sm:inline ${
+                light ? "text-white/60" : "text-muted-foreground"
               }`}
             >
-              Technologies
+              Tech
             </span>
           </span>
         </Link>
@@ -114,65 +146,95 @@ export function Nav() {
             light ? pillLight : pillDark
           }`}
         >
-          {links.map((l) => {
+          {links.map((l, i) => {
             const active = pathname.startsWith(l.to);
             return (
-              <Link
-                key={l.to}
-                to={l.to}
-                className={`relative rounded-full px-4 py-2 text-[13px] font-medium tracking-[-0.005em] transition-colors ${
-                  light
-                    ? active
-                      ? "text-slate-900"
-                      : "text-white/75 hover:text-white"
-                    : active
-                    ? "text-background"
-                    : "text-foreground/70 hover:text-foreground"
-                }`}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="nav-active-pill"
-                    className={`absolute inset-0 -z-0 rounded-full ${
-                      light ? "bg-white" : "bg-foreground"
+              <div key={l.to} className="flex items-center">
+                {i > 0 && (
+                  <span
+                    aria-hidden
+                    className={`h-3 w-px ${
+                      light ? "bg-white/10" : "bg-foreground/8"
                     }`}
-                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
                   />
                 )}
-                <span className="relative z-10">{l.label}</span>
-              </Link>
+                <Link
+                  to={l.to}
+                  className={`relative rounded-full px-4 py-2 text-[13px] font-medium tracking-[-0.005em] transition-colors ${
+                    light
+                      ? active
+                        ? "text-slate-900"
+                        : "text-white/75 hover:text-white"
+                      : active
+                      ? "text-background"
+                      : "text-foreground/70 hover:text-foreground"
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="nav-active-pill"
+                      className={`absolute inset-0 -z-0 rounded-full ${
+                        light
+                          ? "bg-white shadow-[0_6px_20px_-8px_rgba(255,255,255,0.7)]"
+                          : "bg-foreground shadow-[0_6px_20px_-8px_rgba(15,23,42,0.6)]"
+                      }`}
+                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    />
+                  )}
+                  <span className="relative z-10">{l.label}</span>
+                </Link>
+              </div>
             );
           })}
         </nav>
 
-        {/* CTA */}
-        <div className="hidden md:block">
-          <Link
-            to="/contact"
-            className={`group relative inline-flex items-center gap-2 overflow-hidden rounded-full py-2 pl-4 pr-2 text-[13px] font-medium ${pillBase} ${
+        {/* Right side: status + CTA */}
+        <div className="hidden items-center gap-2 md:flex">
+          {/* Availability chip */}
+          <div
+            className={`flex items-center gap-2 rounded-full px-3 py-2 text-[11px] font-medium uppercase tracking-[0.14em] ${pillBase} ${
               light
-                ? "border border-white/25 bg-white text-slate-900 shadow-[0_15px_45px_-20px_rgba(255,255,255,0.7)]"
-                : "border border-black/[0.06] bg-foreground text-background shadow-[0_15px_45px_-20px_rgba(15,23,42,0.6)]"
+                ? "border border-white/15 bg-white/[0.06] text-white/80"
+                : "border border-black/[0.06] bg-white/80 text-muted-foreground"
             }`}
           >
-            <span
-              className="relative z-10 flex items-center gap-1.5"
-            >
-              <span
-                aria-hidden
-                className={`inline-block h-1.5 w-1.5 rounded-full ${
-                  light ? "bg-emerald-500" : "bg-emerald-400"
-                } animate-pulse`}
-              />
-              Start a project
+            <span className="relative flex h-1.5 w-1.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
             </span>
+            Booking Q3
+          </div>
+
+          {/* CTA */}
+          <Link
+            to="/contact"
+            className={`group relative inline-flex items-center gap-2 overflow-hidden rounded-full py-2 pl-4 pr-2 text-[13px] font-medium transition-all ${
+              light
+                ? "border border-white/20 bg-white text-slate-900 shadow-[0_15px_45px_-20px_rgba(255,255,255,0.7)] hover:shadow-[0_20px_60px_-15px_rgba(255,255,255,0.85)]"
+                : "border border-black/[0.06] bg-foreground text-background shadow-[0_15px_45px_-20px_rgba(15,23,42,0.6)] hover:shadow-[0_22px_55px_-15px_rgba(15,23,42,0.75)]"
+            }`}
+          >
+            {/* shimmer */}
+            <span
+              aria-hidden
+              className="pointer-events-none absolute inset-0 -translate-x-full bg-[linear-gradient(110deg,transparent_40%,rgba(255,255,255,0.35)_50%,transparent_60%)] transition-transform duration-700 group-hover:translate-x-full"
+            />
+            <span className="relative z-10">Start a project</span>
             <span
               aria-hidden
               className={`relative z-10 grid h-7 w-7 place-items-center rounded-full transition-transform duration-300 group-hover:translate-x-0.5 ${
                 light ? "bg-slate-900 text-white" : "bg-background text-foreground"
               }`}
             >
-              <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <svg
+                viewBox="0 0 16 16"
+                className="h-3.5 w-3.5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
                 <path d="M3 8h10" />
                 <path d="M9 4l4 4-4 4" />
               </svg>
