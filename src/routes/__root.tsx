@@ -77,21 +77,36 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Vantarra Technologies — Websites & software that grow businesses" },
+      {
+        name: "description",
+        content:
+          "Vantarra Technologies is a premium software studio building high-performance websites, web apps, and custom software for teams that want to stand out.",
+      },
+      { name: "author", content: "Vantarra Technologies" },
+      { property: "og:title", content: "Vantarra Technologies — Premium digital product studio" },
+      {
+        property: "og:description",
+        content:
+          "High-performance websites, scalable web apps, and custom software for ambitious teams.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:title", content: "Vantarra Technologies" },
+      {
+        name: "twitter:description",
+        content: "Premium digital product studio building websites, apps, and custom software.",
+      },
     ],
     links: [
+      { rel: "stylesheet", href: appCss },
+      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: appCss,
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
   }),
   shellComponent: RootShell,
