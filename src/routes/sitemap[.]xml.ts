@@ -7,8 +7,24 @@ export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async () => {
-        const entries = [{ path: "/", changefreq: "weekly", priority: "1.0" }];
-        const urls = entries.map(
+        const paths = [
+          { path: "/", changefreq: "weekly", priority: "1.0" },
+          { path: "/work", changefreq: "weekly", priority: "0.9" },
+          { path: "/services", changefreq: "monthly", priority: "0.8" },
+          { path: "/about", changefreq: "monthly", priority: "0.7" },
+          { path: "/process", changefreq: "monthly", priority: "0.6" },
+          { path: "/faq", changefreq: "monthly", priority: "0.5" },
+          { path: "/contact", changefreq: "monthly", priority: "0.7" },
+          ...[
+            "northwind-commerce",
+            "lumen-analytics",
+            "atlas-fintech",
+            "kaya-wellness",
+            "orbit-crm",
+            "meridian-erp",
+          ].map((s) => ({ path: `/work/${s}`, changefreq: "monthly" as const, priority: "0.6" })),
+        ];
+        const urls = paths.map(
           (e) =>
             `  <url>\n    <loc>${BASE_URL}${e.path}</loc>\n    <changefreq>${e.changefreq}</changefreq>\n    <priority>${e.priority}</priority>\n  </url>`,
         );

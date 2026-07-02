@@ -1,40 +1,160 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import { Nav } from "@/components/site/Nav";
 import { Hero } from "@/components/site/Hero";
 import { TrustBar } from "@/components/site/TrustBar";
-import { About } from "@/components/site/About";
-import { Services } from "@/components/site/Services";
-import { Portfolio } from "@/components/site/Portfolio";
-import { Portfolio3D } from "@/components/site/Portfolio3D";
-import { Process } from "@/components/site/Process";
-import { Technologies } from "@/components/site/Technologies";
-import { Compare } from "@/components/site/Compare";
 import { Testimonials } from "@/components/site/Testimonials";
-import { FAQ } from "@/components/site/FAQ";
-import { Planner } from "@/components/site/Planner";
 import { Footer } from "@/components/site/Footer";
+import { projects } from "@/lib/projects";
 
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "Vantarra Technologies — Websites & software that grow businesses" },
+      {
+        name: "description",
+        content:
+          "A premium software studio building high-performance websites, web apps, and custom software for teams that want to stand out.",
+      },
+      { property: "og:title", content: "Vantarra Technologies" },
+      { property: "og:description", content: "Premium websites, apps & custom software." },
+    ],
+  }),
+  component: Home,
 });
 
-function Index() {
+function Home() {
+  const featured = projects.slice(0, 3);
   return (
     <>
       <Nav />
       <main>
         <Hero />
         <TrustBar />
-        <About />
-        <Services />
-        <Portfolio />
-        <Portfolio3D />
-        <Process />
-        <Technologies />
-        <Compare />
+
+        {/* Featured work teaser */}
+        <section className="container-narrow py-28 sm:py-36">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-2xl">
+              <span className="eyebrow">Featured work</span>
+              <h2 className="mt-4 text-balance text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">
+                A few things we're proud of.
+              </h2>
+            </div>
+            <Link to="/work" className="btn-ghost">
+              View all work <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {featured.map((p, i) => (
+              <motion.div
+                key={p.slug}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.06 }}
+              >
+                <Link
+                  to="/work/$slug"
+                  params={{ slug: p.slug }}
+                  className="group block"
+                >
+                  <div
+                    className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-border transition-transform group-hover:-translate-y-1"
+                    style={{ background: p.cover }}
+                  >
+                    <div className="absolute inset-6 rounded-xl bg-white/70 p-5 backdrop-blur">
+                      <div className="h-2 w-16 rounded bg-primary/70" />
+                      <div className="mt-3 h-4 w-3/4 rounded bg-foreground/80" />
+                      <div className="mt-2 h-4 w-1/2 rounded bg-foreground/70" />
+                    </div>
+                  </div>
+                  <div className="mt-4 flex items-center justify-between">
+                    <div>
+                      <div className="text-xs uppercase tracking-widest text-muted-foreground">
+                        {p.industry}
+                      </div>
+                      <div className="mt-1 text-lg font-semibold">{p.name}</div>
+                    </div>
+                    <ArrowRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-foreground" />
+                  </div>
+                </Link>
+              </motion.div>
+            ))}
+          </div>
+        </section>
+
+        {/* Services quick nav */}
+        <section className="border-t border-border bg-surface/40 py-28 sm:py-36">
+          <div className="container-narrow">
+            <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
+              <div>
+                <span className="eyebrow">Services</span>
+                <h2 className="mt-4 text-balance text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">
+                  End-to-end product work, from one senior team.
+                </h2>
+                <p className="mt-6 max-w-md text-muted-foreground">
+                  Websites, apps, e-commerce, SaaS, ERP — twelve disciplines under
+                  one roof, led by the people building them.
+                </p>
+                <Link to="/services" className="btn-primary mt-8">
+                  Explore services <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+              <ul className="grid grid-cols-2 gap-3 sm:grid-cols-2">
+                {[
+                  "Custom websites",
+                  "Full-stack development",
+                  "E-commerce",
+                  "SaaS platforms",
+                  "Mobile apps",
+                  "ERP & CRM",
+                  "UI/UX design",
+                  "AI integration",
+                ].map((s) => (
+                  <li
+                    key={s}
+                    className="rounded-xl border border-border bg-card px-5 py-4 text-[15px]"
+                  >
+                    {s}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
         <Testimonials />
-        <FAQ />
-        <Planner />
+
+        {/* Final CTA */}
+        <section className="container-narrow py-24">
+          <div
+            className="relative overflow-hidden rounded-3xl border border-border p-10 sm:p-16"
+            style={{
+              background:
+                "radial-gradient(600px 300px at 20% 20%, oklch(0.94 0.03 240 / 0.55), transparent 60%), radial-gradient(500px 300px at 80% 80%, oklch(0.94 0.05 190 / 0.55), transparent 60%), var(--card)",
+            }}
+          >
+            <div className="max-w-2xl">
+              <h2 className="text-balance text-4xl font-semibold tracking-tight sm:text-5xl">
+                Let's build something worth shipping.
+              </h2>
+              <p className="mt-5 text-lg text-muted-foreground">
+                Tell us about your project. We'll get back with a thoughtful reply — never a generic pitch deck.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link to="/contact" className="btn-primary">
+                  Start a project <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link to="/about" className="btn-ghost">
+                  Meet the team
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
       <Footer />
     </>
