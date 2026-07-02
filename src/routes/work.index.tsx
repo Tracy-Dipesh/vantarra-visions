@@ -79,19 +79,26 @@ function WorkIndex() {
                     className="relative aspect-[16/11] overflow-hidden rounded-2xl border border-border transition-transform group-hover:-translate-y-1 group-hover:shadow-[0_30px_80px_-40px_rgba(17,24,39,0.35)]"
                     style={{ background: p.cover }}
                   >
-                    <div className="absolute inset-8 rounded-xl bg-white/70 p-6 backdrop-blur">
-                      <div className="h-2 w-16 rounded bg-primary/70" />
-                      <div className="mt-4 h-6 w-3/4 rounded bg-foreground/80" />
-                      <div className="mt-2 h-6 w-1/2 rounded bg-foreground/70" />
-                      <div className="mt-6 flex gap-2">
-                        <span className="h-8 w-24 rounded-full bg-primary" />
-                        <span className="h-8 w-8 rounded-full bg-white" />
+                    {p.preview ? (
+                      <img
+                        src={p.preview}
+                        alt={`${p.name} — live website preview`}
+                        loading="lazy"
+                        decoding="async"
+                        className="absolute inset-0 h-full w-full object-cover object-top"
+                      />
+                    ) : (
+                      <div className="absolute inset-8 rounded-xl bg-white/70 p-6 backdrop-blur">
+                        <div className="h-2 w-16 rounded bg-primary/70" />
+                        <div className="mt-4 h-6 w-3/4 rounded bg-foreground/80" />
+                        <div className="mt-2 h-6 w-1/2 rounded bg-foreground/70" />
                       </div>
-                    </div>
+                    )}
                     <span className="absolute right-6 top-6 grid h-10 w-10 place-items-center rounded-full bg-white/90 opacity-0 transition-opacity group-hover:opacity-100">
                       <ArrowUpRight className="h-4 w-4" />
                     </span>
                   </div>
+
                   <div className="mt-5 flex items-center justify-between">
                     <div>
                       <div className="text-xs uppercase tracking-widest text-muted-foreground">
