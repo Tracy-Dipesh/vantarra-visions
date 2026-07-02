@@ -1,16 +1,14 @@
 import { motion } from "framer-motion";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import { GlassSceneLazy } from "./GlassSceneLazy";
 
 type Props = {
   eyebrow: string;
   title: string;
   intro?: string;
-  scene?: "orb" | "torus" | "stack";
 };
 
-export function PageHeader({ eyebrow, title, intro, scene }: Props) {
+export function PageHeader({ eyebrow, title, intro }: Props) {
   return (
     <section className="relative overflow-hidden pt-36 sm:pt-44">
       <div
