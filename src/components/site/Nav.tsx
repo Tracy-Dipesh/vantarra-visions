@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 
 const links = [
   { to: "/work", label: "Work" },
@@ -13,6 +13,7 @@ const links = [
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -21,7 +22,8 @@ export function Nav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const light = !scrolled; // over hero video
+  // Only the home page has a dark video hero — light nav belongs there only.
+  const light = pathname === "/" && !scrolled;
 
   return (
     <motion.header
@@ -38,8 +40,9 @@ export function Nav() {
           className={`group flex items-center gap-2.5 rounded-full py-2 pl-2 pr-4 backdrop-blur-xl transition-all ${
             light
               ? "border border-white/15 bg-white/10 text-white shadow-[0_10px_40px_-20px_rgba(0,0,0,0.5)]"
-              : "border border-border bg-card/80 text-foreground shadow-[0_10px_40px_-24px_rgba(17,24,39,0.35)]"
+              : "border border-foreground/10 bg-background/90 text-foreground shadow-[0_10px_40px_-20px_rgba(17,24,39,0.25)]"
           }`}
+
         >
           <span
             aria-hidden
@@ -73,8 +76,9 @@ export function Nav() {
           className={`hidden items-center gap-0.5 rounded-full p-1.5 backdrop-blur-xl md:flex ${
             light
               ? "border border-white/15 bg-white/10 shadow-[0_10px_40px_-20px_rgba(0,0,0,0.5)]"
-              : "border border-border bg-card/80 shadow-[0_10px_40px_-24px_rgba(17,24,39,0.35)]"
+              : "border border-foreground/10 bg-background/90 shadow-[0_10px_40px_-20px_rgba(17,24,39,0.25)]"
           }`}
+
         >
           {links.map((l) => (
             <Link
@@ -82,18 +86,14 @@ export function Nav() {
               to={l.to}
               className={`relative rounded-full px-4 py-2 text-[13px] font-medium tracking-[-0.005em] transition-colors ${
                 light
-                  ? "text-white/80 hover:text-white"
-                  : "text-foreground/75 hover:text-foreground"
+                  ? "text-white/80 hover:text-white data-[status=active]:bg-white/15 data-[status=active]:text-white data-[status=active]:ring-1 data-[status=active]:ring-inset data-[status=active]:ring-white/20"
+                  : "text-foreground/75 hover:text-foreground data-[status=active]:bg-foreground data-[status=active]:text-background"
               }`}
-              activeProps={{
-                className: light
-                  ? "bg-white/15 text-white ring-1 ring-inset ring-white/20"
-                  : "bg-foreground text-background",
-              }}
             >
               {l.label}
             </Link>
           ))}
+
         </nav>
 
         {/* CTA */}

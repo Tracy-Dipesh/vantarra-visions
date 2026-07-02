@@ -34,34 +34,25 @@ export function About() {
 
 
         <div className="flex flex-col justify-center">
-          <span className="eyebrow">About</span>
-          <motion.h2
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="mt-4 text-balance text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl"
-          >
-            A small studio for teams that care what they ship.
-          </motion.h2>
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="mt-8 space-y-6 text-[17px] leading-relaxed text-muted-foreground"
+            transition={{ duration: 0.6 }}
+            className="space-y-6 text-[17px] leading-relaxed text-muted-foreground"
           >
-            <p>
-              Vantarra is a compact team of designers and engineers. We partner with
-              founders and product teams to build websites, apps, and internal tools
-              that feel — and perform — like premium products.
+            <p className="text-2xl font-medium leading-snug text-foreground sm:text-3xl">
+              We're a compact team of designers and engineers who partner with
+              founders and product teams to build websites, apps, and internal
+              tools that feel — and perform — like premium products.
             </p>
             <p>
               We keep the studio small on purpose. Every project is led by a senior
-              designer and engineer from day one. No account layers. No handoffs. Just
-              the people doing the work, talking to you.
+              designer and engineer from day one. No account layers. No handoffs.
+              Just the people doing the work, talking to you.
             </p>
           </motion.div>
+
 
           <dl className="mt-10 grid grid-cols-2 gap-6 border-t border-border pt-8 sm:grid-cols-3">
             {[

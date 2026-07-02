@@ -13,19 +13,9 @@ const steps = [
 
 export function Process() {
   return (
-    <section id="process" className="container-narrow py-28 sm:py-36">
-      <div className="max-w-2xl">
-        <span className="eyebrow">Process</span>
-        <h2 className="mt-4 text-balance text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">
-          How we work, step by step.
-        </h2>
-        <p className="mt-5 text-[17px] leading-relaxed text-muted-foreground">
-          A calm, opinionated process refined over 120+ projects. No surprises, no
-          endless scope debates — just steady progress and honest weekly demos.
-        </p>
-      </div>
+    <section id="process" className="container-narrow py-20 sm:py-24">
+      <ol className="relative grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
 
-      <ol className="relative mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <span
           aria-hidden
           className="pointer-events-none absolute left-6 right-6 top-6 hidden h-px lg:block"
