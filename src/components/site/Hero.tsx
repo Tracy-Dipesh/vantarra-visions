@@ -58,12 +58,12 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 0.25 }}
             className="mt-9 flex flex-wrap items-center gap-3"
           >
-            <a href="#contact" className="btn-primary">
+            <Link to="/contact" className="btn-primary">
               Start your project <span aria-hidden>→</span>
-            </a>
-            <a href="#work" className="btn-ghost">
+            </Link>
+            <Link to="/work" className="btn-ghost">
               Explore our work
-            </a>
+            </Link>
           </motion.div>
 
           <motion.div
@@ -93,7 +93,7 @@ export function Hero() {
           transition={{ duration: 0.9, ease: "easeOut" }}
           className="relative"
         >
-          <Hero3D />
+          <Hero3DLazy />
         </motion.div>
       </div>
     </section>
