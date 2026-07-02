@@ -20,7 +20,8 @@ export type Project = {
 
 // Live preview screenshots via Microlink (no auth required for basic use).
 const shot = (url: string) =>
-  `https://api.microlink.io/?url=${encodeURIComponent(url)}&screenshot=true&meta=false&embed=screenshot.url&viewport.width=1440&viewport.height=900&screenshot.type=jpeg&screenshot.fullPage=false`;
+  `https://api.microlink.io/?url=${encodeURIComponent(url)}&screenshot=true&meta=false&embed=screenshot.url&viewport.width=1440&viewport.height=900&screenshot.type=jpeg&screenshot.fullPage=true`;
+
 
 export const projects: Project[] = [
   {
