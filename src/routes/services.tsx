@@ -43,7 +43,6 @@ function ServicesPage() {
           eyebrow="Services"
           title="Twelve disciplines. One senior team."
           intro="Everything you need to plan, design, ship, and maintain a modern digital product — without hiring five agencies."
-          scene="stack"
         />
         <Services />
         <Technologies />

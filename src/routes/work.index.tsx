@@ -43,7 +43,6 @@ function WorkIndex() {
           eyebrow="Work"
           title="Selected case studies."
           intro="A small, curated set of the projects we're most proud of. Filter by discipline, then open any case study for the full story."
-          scene="torus"
         />
 
         <section className="container-narrow pb-24">
