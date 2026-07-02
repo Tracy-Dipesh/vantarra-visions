@@ -37,11 +37,10 @@ export function Nav() {
         <Link
           to="/"
           aria-label="Vantarra home"
-          className={`group flex items-center gap-2.5 rounded-full py-2 pl-2 pr-4 backdrop-blur-xl transition-all ${
-            light
-              ? "border border-white/15 bg-white/10 text-white shadow-[0_10px_40px_-20px_rgba(0,0,0,0.5)]"
-              : "border border-foreground/10 bg-background/90 text-foreground shadow-[0_10px_40px_-20px_rgba(17,24,39,0.25)]"
+          className={`group flex items-center gap-2.5 py-2 transition-all ${
+            light ? "text-white" : "text-foreground"
           }`}
+
 
         >
           <span
