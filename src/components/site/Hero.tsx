@@ -28,9 +28,11 @@ export function Hero() {
       ? w.requestIdleCallback(attach)
       : window.setTimeout(attach, 300);
     return () => {
-      if (w.requestIdleCallback) (window as unknown as { cancelIdleCallback: (id: number) => void }).cancelIdleCallback(id as number);
+      const winIdle = window as unknown as { cancelIdleCallback?: (id: number) => void };
+      if (winIdle.cancelIdleCallback) winIdle.cancelIdleCallback(id as number);
       else window.clearTimeout(id as number);
     };
+
   }, []);
 
   return (
