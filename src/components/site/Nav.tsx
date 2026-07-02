@@ -10,6 +10,52 @@ const links = [
   { to: "/faq", label: "FAQ" },
 ] as const;
 
+function Monogram({ light }: { light: boolean }) {
+  // Bespoke V mark — sharp geometric wedge with an accent spark
+  return (
+    <span
+      aria-hidden
+      className="relative grid h-9 w-9 place-items-center overflow-hidden rounded-[12px]"
+      style={{
+        background: light
+          ? "linear-gradient(140deg, rgba(255,255,255,0.22), rgba(255,255,255,0.06))"
+          : "linear-gradient(140deg, #0B1220, #111827)",
+        boxShadow: light
+          ? "inset 0 1px 0 rgba(255,255,255,0.35), inset 0 0 0 1px rgba(255,255,255,0.18)"
+          : "inset 0 1px 0 rgba(255,255,255,0.06), inset 0 0 0 1px rgba(255,255,255,0.04)",
+      }}
+    >
+      {/* animated conic accent */}
+      <span
+        aria-hidden
+        className="absolute -inset-4 opacity-70 blur-[10px]"
+        style={{
+          background:
+            "conic-gradient(from 140deg at 50% 50%, rgba(37,99,235,0.55), rgba(20,184,166,0.35), rgba(37,99,235,0) 60%)",
+        }}
+      />
+      <svg viewBox="0 0 24 24" className="relative h-5 w-5">
+        <defs>
+          <linearGradient id="vgrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#7DD3FC" />
+            <stop offset="55%" stopColor="#FFFFFF" />
+            <stop offset="100%" stopColor="#5EEAD4" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M3.5 4.2 L11.2 20 c0.35 0.72 1.4 0.72 1.75 0 L20.5 4.2"
+          fill="none"
+          stroke="url(#vgrad)"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <circle cx="19.5" cy="5.2" r="1.35" fill="#14B8A6" />
+      </svg>
+    </span>
+  );
+}
+
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -22,98 +68,114 @@ export function Nav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Only the home page has a dark video hero — light nav belongs there only.
   const light = pathname === "/" && !scrolled;
+
+  const pillBase =
+    "backdrop-blur-2xl transition-all duration-500 ease-out";
+  const pillLight =
+    "border border-white/15 bg-white/8 shadow-[0_20px_60px_-30px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.18)]";
+  const pillDark =
+    "border border-black/[0.06] bg-white/85 shadow-[0_20px_60px_-30px_rgba(15,23,42,0.25),inset_0_1px_0_rgba(255,255,255,0.9)]";
 
   return (
     <motion.header
       initial={{ y: -24, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       className="fixed inset-x-0 top-0 z-50"
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 pt-4 sm:px-6 sm:pt-5">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 pt-4 sm:px-6 sm:pt-5">
         {/* Logo pill */}
         <Link
           to="/"
           aria-label="Vantarra home"
-          className={`group flex items-center gap-2.5 rounded-full py-2 pl-2 pr-4 backdrop-blur-xl transition-all ${
-            light
-              ? "border border-white/15 bg-white/10 text-white shadow-[0_10px_40px_-20px_rgba(0,0,0,0.5)]"
-              : "border border-foreground/10 bg-background/90 text-foreground shadow-[0_10px_40px_-20px_rgba(17,24,39,0.25)]"
+          className={`group flex items-center gap-2.5 rounded-full py-1.5 pl-1.5 pr-4 ${pillBase} ${
+            light ? pillLight + " text-white" : pillDark + " text-foreground"
           }`}
-
         >
-          <span
-            aria-hidden
-            className="grid h-8 w-8 place-items-center rounded-full transition-transform group-hover:rotate-[8deg]"
-            style={{
-              background:
-                "conic-gradient(from 210deg at 50% 50%, #2563EB, #14B8A6, #2563EB)",
-              boxShadow: light
-                ? "inset 0 0 0 2px rgba(255,255,255,0.9)"
-                : "inset 0 0 0 2px var(--background)",
-            }}
-          >
+          <Monogram light={light} />
+          <span className="flex flex-col leading-none">
+            <span className="text-[14px] font-semibold tracking-[-0.02em]">
+              Vantarra
+            </span>
             <span
-              aria-hidden
-              className="h-2 w-2 rounded-full"
-              style={{ background: light ? "rgba(255,255,255,0.95)" : "var(--background)" }}
-            />
-          </span>
-          <span className="text-[14px] font-semibold tracking-[-0.01em]">Vantarra</span>
-          <span
-            className={`hidden text-[13px] font-normal tracking-wide sm:inline ${
-              light ? "text-white/60" : "text-muted-foreground"
-            }`}
-          >
-            Technologies
+              className={`mt-0.5 text-[9.5px] font-medium uppercase tracking-[0.18em] ${
+                light ? "text-white/55" : "text-muted-foreground"
+              }`}
+            >
+              Technologies
+            </span>
           </span>
         </Link>
 
         {/* Center pill nav */}
         <nav
-          className={`hidden items-center gap-0.5 rounded-full p-1.5 backdrop-blur-xl md:flex ${
-            light
-              ? "border border-white/15 bg-white/10 shadow-[0_10px_40px_-20px_rgba(0,0,0,0.5)]"
-              : "border border-foreground/10 bg-background/90 shadow-[0_10px_40px_-20px_rgba(17,24,39,0.25)]"
+          className={`hidden items-center gap-0.5 rounded-full p-1 md:flex ${pillBase} ${
+            light ? pillLight : pillDark
           }`}
-
         >
-          {links.map((l) => (
-            <Link
-              key={l.to}
-              to={l.to}
-              className={`relative rounded-full px-4 py-2 text-[13px] font-medium tracking-[-0.005em] transition-colors ${
-                light
-                  ? "text-white/80 hover:text-white data-[status=active]:bg-white/15 data-[status=active]:text-white data-[status=active]:ring-1 data-[status=active]:ring-inset data-[status=active]:ring-white/20"
-                  : "text-foreground/75 hover:text-foreground data-[status=active]:bg-foreground data-[status=active]:text-background"
-              }`}
-            >
-              {l.label}
-            </Link>
-          ))}
-
+          {links.map((l) => {
+            const active = pathname.startsWith(l.to);
+            return (
+              <Link
+                key={l.to}
+                to={l.to}
+                className={`relative rounded-full px-4 py-2 text-[13px] font-medium tracking-[-0.005em] transition-colors ${
+                  light
+                    ? active
+                      ? "text-slate-900"
+                      : "text-white/75 hover:text-white"
+                    : active
+                    ? "text-background"
+                    : "text-foreground/70 hover:text-foreground"
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="nav-active-pill"
+                    className={`absolute inset-0 -z-0 rounded-full ${
+                      light ? "bg-white" : "bg-foreground"
+                    }`}
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                  />
+                )}
+                <span className="relative z-10">{l.label}</span>
+              </Link>
+            );
+          })}
         </nav>
 
         {/* CTA */}
         <div className="hidden md:block">
           <Link
             to="/contact"
-            className={`group inline-flex items-center gap-2 rounded-full py-2.5 pl-5 pr-2.5 text-[13px] font-medium transition-all ${
+            className={`group relative inline-flex items-center gap-2 overflow-hidden rounded-full py-2 pl-4 pr-2 text-[13px] font-medium ${pillBase} ${
               light
-                ? "bg-white text-slate-900 hover:shadow-[0_18px_50px_-15px_rgba(255,255,255,0.6)]"
-                : "bg-foreground text-background hover:shadow-[0_18px_50px_-15px_rgba(17,24,39,0.5)]"
+                ? "border border-white/25 bg-white text-slate-900 shadow-[0_15px_45px_-20px_rgba(255,255,255,0.7)]"
+                : "border border-black/[0.06] bg-foreground text-background shadow-[0_15px_45px_-20px_rgba(15,23,42,0.6)]"
             }`}
           >
-            Start a project
+            <span
+              className="relative z-10 flex items-center gap-1.5"
+            >
+              <span
+                aria-hidden
+                className={`inline-block h-1.5 w-1.5 rounded-full ${
+                  light ? "bg-emerald-500" : "bg-emerald-400"
+                } animate-pulse`}
+              />
+              Start a project
+            </span>
             <span
               aria-hidden
-              className={`grid h-7 w-7 place-items-center rounded-full transition-transform group-hover:translate-x-0.5 ${
+              className={`relative z-10 grid h-7 w-7 place-items-center rounded-full transition-transform duration-300 group-hover:translate-x-0.5 ${
                 light ? "bg-slate-900 text-white" : "bg-background text-foreground"
               }`}
             >
-              →
+              <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M3 8h10" />
+                <path d="M9 4l4 4-4 4" />
+              </svg>
             </span>
           </Link>
         </div>
@@ -124,10 +186,8 @@ export function Nav() {
           aria-label="Toggle menu"
           aria-expanded={open}
           onClick={() => setOpen((o) => !o)}
-          className={`grid h-11 w-11 shrink-0 place-items-center rounded-full backdrop-blur-xl md:hidden ${
-            light
-              ? "border border-white/20 bg-white/10 text-white"
-              : "border border-border bg-card text-foreground"
+          className={`grid h-11 w-11 shrink-0 place-items-center rounded-full md:hidden ${pillBase} ${
+            light ? pillLight + " text-white" : pillDark + " text-foreground"
           }`}
         >
           <span className="sr-only">Menu</span>
@@ -151,7 +211,7 @@ export function Nav() {
         <motion.div
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.2 }}
+          transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
           className="mx-4 mt-3 overflow-hidden rounded-3xl border border-border bg-background/95 shadow-[0_30px_80px_-30px_rgba(17,24,39,0.4)] backdrop-blur-xl md:hidden"
         >
           <ul className="flex flex-col p-2">
