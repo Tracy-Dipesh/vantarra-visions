@@ -1,13 +1,14 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { Link } from "@tanstack/react-router";
 
 const links = [
-  { href: "#work", label: "Work" },
-  { href: "#services", label: "Services" },
-  { href: "#process", label: "Process" },
-  { href: "#technologies", label: "Stack" },
-  { href: "#faq", label: "FAQ" },
-];
+  { to: "/work", label: "Work" },
+  { to: "/services", label: "Services" },
+  { to: "/about", label: "About" },
+  { to: "/process", label: "Process" },
+  { to: "/faq", label: "FAQ" },
+] as const;
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -34,7 +35,7 @@ export function Nav() {
       }}
     >
       <nav className="container-narrow flex items-center justify-between py-4">
-        <a href="#top" className="flex items-center gap-2.5" aria-label="Vantarra home">
+        <Link to="/" className="flex items-center gap-2.5" aria-label="Vantarra home">
           <span
             aria-hidden
             className="inline-block h-7 w-7 rounded-lg"
@@ -46,26 +47,27 @@ export function Nav() {
           />
           <span className="text-[15px] font-semibold tracking-tight">Vantarra</span>
           <span className="hidden text-[15px] text-muted-foreground sm:inline">Technologies</span>
-        </a>
+        </Link>
 
         <ul className="hidden items-center gap-1 md:flex">
           {links.map((l) => (
-            <li key={l.href}>
-              <a
-                href={l.href}
+            <li key={l.to}>
+              <Link
+                to={l.to}
                 className="rounded-full px-3.5 py-2 text-sm text-foreground/80 transition-colors hover:bg-surface hover:text-foreground"
+                activeProps={{ className: "bg-surface text-foreground" }}
               >
                 {l.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
 
         <div className="hidden md:block">
-          <a href="#contact" className="btn-primary">
+          <Link to="/contact" className="btn-primary">
             Start a project
             <span aria-hidden>→</span>
-          </a>
+          </Link>
         </div>
 
         <button
@@ -87,20 +89,20 @@ export function Nav() {
         <div className="border-t border-border bg-background md:hidden">
           <ul className="container-narrow flex flex-col py-3">
             {links.map((l) => (
-              <li key={l.href}>
-                <a
+              <li key={l.to}>
+                <Link
                   onClick={() => setOpen(false)}
-                  href={l.href}
+                  to={l.to}
                   className="block rounded-lg px-3 py-3 text-[15px] hover:bg-surface"
                 >
                   {l.label}
-                </a>
+                </Link>
               </li>
             ))}
             <li className="pt-2">
-              <a onClick={() => setOpen(false)} href="#contact" className="btn-primary w-full">
+              <Link onClick={() => setOpen(false)} to="/contact" className="btn-primary w-full">
                 Start a project
-              </a>
+              </Link>
             </li>
           </ul>
         </div>
