@@ -131,7 +131,7 @@ function CaseStudy() {
               <div>
                 <div className="text-xs uppercase tracking-widest text-muted-foreground">Stack</div>
                 <ul className="mt-3 flex flex-wrap gap-1.5">
-                  {p.stack.map((t) => (
+                  {p.stack.map((t: string) => (
                     <li key={t} className="rounded-full border border-border bg-card px-2.5 py-1 text-xs">
                       {t}
                     </li>
@@ -151,7 +151,7 @@ function CaseStudy() {
               <div>
                 <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Results</h2>
                 <ul className="mt-6 grid gap-3 sm:grid-cols-3">
-                  {p.results.map((r) => (
+                  {p.results.map((r: string) => (
                     <li
                       key={r}
                       className="rounded-2xl border border-border bg-card p-5 text-[15px] font-medium"
