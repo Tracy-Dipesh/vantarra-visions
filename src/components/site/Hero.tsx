@@ -151,6 +151,14 @@ export function Hero() {
             </Link>
           </motion.div>
         </div>
+
+        {/* Decorative 3D — desktop only, non-interactive so it never steals clicks from CTAs */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute right-[-6%] top-1/2 hidden h-[62vh] w-[46vw] max-w-[720px] -translate-y-1/2 opacity-90 lg:block"
+        >
+          <GlassSceneLazy variant="torus" className="h-full w-full" />
+        </div>
       </div>
 
       <div
