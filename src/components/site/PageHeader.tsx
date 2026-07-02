@@ -16,18 +16,22 @@ export function PageHeader({ eyebrow, title, intro }: Props) {
         className="pointer-events-none absolute inset-0 -z-10"
         style={{ background: "var(--gradient-hero)" }}
       />
-      <div className="container-narrow pb-16 sm:pb-20">
-        <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted-foreground">
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 grid-lines opacity-30" />
+
+      <div className="container-narrow pb-20 sm:pb-24">
+        <nav
+          aria-label="Breadcrumb"
+          className="mb-8 flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-muted-foreground"
+        >
           <Link to="/" className="hover:text-foreground">Home</Link>
-          <span className="mx-2">/</span>
+          <span aria-hidden className="text-border">/</span>
           <span className="text-foreground">{eyebrow}</span>
         </nav>
-        <span className="eyebrow">{eyebrow}</span>
         <motion.h1
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="mt-4 text-balance text-5xl font-semibold leading-[1.02] tracking-[-0.03em] sm:text-6xl lg:text-7xl"
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="max-w-4xl text-balance text-5xl font-semibold leading-[1.02] tracking-[-0.035em] text-foreground sm:text-6xl lg:text-7xl"
         >
           {title}
         </motion.h1>
@@ -36,7 +40,7 @@ export function PageHeader({ eyebrow, title, intro }: Props) {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="mt-6 max-w-2xl text-[17px] leading-relaxed text-muted-foreground sm:text-lg"
+            className="mt-7 max-w-2xl text-[17px] leading-relaxed text-muted-foreground sm:text-lg"
           >
             {intro}
           </motion.p>
@@ -45,6 +49,7 @@ export function PageHeader({ eyebrow, title, intro }: Props) {
     </section>
   );
 }
+
 
 export function PageCTA({
   title = "Have a project in mind?",

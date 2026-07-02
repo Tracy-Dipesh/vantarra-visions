@@ -21,20 +21,13 @@ const services = [
 
 export function Services() {
   return (
-    <section id="services" className="relative border-t border-border bg-surface/40 py-28 sm:py-36">
+    <section id="services" className="relative border-t border-border bg-surface/40 py-24 sm:py-28">
       <div className="container-narrow">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div className="max-w-2xl">
-            <span className="eyebrow">Services</span>
-            <h2 className="mt-4 text-balance text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">
-              Twelve disciplines. One senior team.
-            </h2>
-          </div>
-          <p className="max-w-md text-muted-foreground">
-            We take on the whole product — strategy, design, engineering, and the
-            unsexy stuff nobody talks about but every launch needs.
-          </p>
-        </div>
+        <p className="max-w-2xl text-[17px] leading-relaxed text-muted-foreground sm:text-lg">
+          We take on the whole product — strategy, design, engineering, and the
+          unsexy stuff nobody talks about but every launch needs.
+        </p>
+
 
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((s, i) => {

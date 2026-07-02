@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 
 const links = [
   { to: "/work", label: "Work" },
@@ -13,6 +13,7 @@ const links = [
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -21,7 +22,8 @@ export function Nav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const light = !scrolled; // over hero video
+  // Only the home page has a dark video hero — light nav belongs there only.
+  const light = pathname === "/" && !scrolled;
 
   return (
     <motion.header
@@ -38,7 +40,7 @@ export function Nav() {
           className={`group flex items-center gap-2.5 rounded-full py-2 pl-2 pr-4 backdrop-blur-xl transition-all ${
             light
               ? "border border-white/15 bg-white/10 text-white shadow-[0_10px_40px_-20px_rgba(0,0,0,0.5)]"
-              : "border border-border bg-card/80 text-foreground shadow-[0_10px_40px_-24px_rgba(17,24,39,0.35)]"
+              : "border border-border bg-card/85 text-foreground shadow-[0_10px_40px_-24px_rgba(17,24,39,0.35)]"
           }`}
         >
           <span
@@ -73,7 +75,7 @@ export function Nav() {
           className={`hidden items-center gap-0.5 rounded-full p-1.5 backdrop-blur-xl md:flex ${
             light
               ? "border border-white/15 bg-white/10 shadow-[0_10px_40px_-20px_rgba(0,0,0,0.5)]"
-              : "border border-border bg-card/80 shadow-[0_10px_40px_-24px_rgba(17,24,39,0.35)]"
+              : "border border-border bg-card/85 shadow-[0_10px_40px_-24px_rgba(17,24,39,0.35)]"
           }`}
         >
           {links.map((l) => (
