@@ -6,13 +6,13 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative isolate overflow-hidden"
+      className="relative isolate w-full overflow-hidden"
       aria-label="Vantarra Technologies — building websites that grow businesses"
     >
-      {/* Video background */}
+      {/* Video background — full-bleed */}
       <div className="absolute inset-0 -z-20">
         <video
-          className="h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover"
           autoPlay
           muted
           loop
@@ -32,13 +32,13 @@ export function Hero() {
         </video>
       </div>
 
-      {/* Cinematic overlays for readability */}
+      {/* Readability overlays — layered for depth + contrast at every size */}
       <div
         aria-hidden
         className="absolute inset-0 -z-10"
         style={{
           background:
-            "linear-gradient(180deg, rgba(8,12,20,0.70) 0%, rgba(8,12,20,0.45) 45%, rgba(8,12,20,0.85) 100%)",
+            "linear-gradient(180deg, rgba(6,10,18,0.78) 0%, rgba(6,10,18,0.55) 40%, rgba(6,10,18,0.55) 65%, rgba(6,10,18,0.92) 100%)",
         }}
       />
       <div
@@ -46,49 +46,75 @@ export function Hero() {
         className="absolute inset-0 -z-10"
         style={{
           background:
-            "radial-gradient(80% 60% at 15% 30%, rgba(37,99,235,0.28) 0%, transparent 60%), radial-gradient(60% 50% at 85% 80%, rgba(20,184,166,0.26) 0%, transparent 60%)",
+            "linear-gradient(100deg, rgba(6,10,18,0.75) 0%, rgba(6,10,18,0.35) 45%, rgba(6,10,18,0) 70%)",
+        }}
+      />
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10"
+        style={{
+          background:
+            "radial-gradient(75% 60% at 15% 30%, rgba(37,99,235,0.28) 0%, transparent 60%), radial-gradient(60% 55% at 88% 82%, rgba(20,184,166,0.26) 0%, transparent 60%)",
+        }}
+      />
+      {/* Vignette */}
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10"
+        style={{
+          background:
+            "radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(0,0,0,0.55) 100%)",
         }}
       />
 
       {/* Content */}
-      <div className="container-narrow relative flex min-h-[92vh] flex-col justify-center pt-40 pb-24 text-white sm:min-h-[94vh]">
-        <motion.h1
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: "easeOut" }}
-          className="max-w-5xl text-balance text-[46px] font-semibold leading-[1.02] tracking-[-0.035em] sm:text-6xl lg:text-[92px]"
-        >
-          We craft digital products{" "}
-          <span className="italic font-light text-white/85">that</span>{" "}
-          <span className="relative inline-block">
-            <span
-              aria-hidden
-              className="absolute inset-x-0 -bottom-1 h-3 rounded-md sm:h-4"
-              style={{ background: "color-mix(in oklab, #14B8A6 55%, transparent)" }}
-            />
-            <span className="relative">grow businesses.</span>
-          </span>
-        </motion.h1>
+      <div
+        className="relative flex flex-col justify-center px-5 pt-32 pb-24 text-white sm:px-8 sm:pt-40 lg:px-12"
+        style={{ minHeight: "100svh" }}
+      >
+        <div className="mx-auto w-full max-w-6xl">
+          <motion.h1
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, ease: "easeOut" }}
+            className="max-w-5xl text-balance font-semibold tracking-[-0.035em] text-white [text-shadow:0_2px_30px_rgba(0,0,0,0.35)]"
+            style={{
+              fontSize: "clamp(2.4rem, 7vw, 6rem)",
+              lineHeight: 1.02,
+            }}
+          >
+            We craft digital products{" "}
+            <span className="italic font-light text-white/85">that</span>{" "}
+            <span className="relative inline-block">
+              <span
+                aria-hidden
+                className="absolute inset-x-0 -bottom-1 h-3 rounded-md sm:h-4"
+                style={{ background: "color-mix(in oklab, #14B8A6 55%, transparent)" }}
+              />
+              <span className="relative">grow businesses.</span>
+            </span>
+          </motion.h1>
 
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.3 }}
-          className="mt-12 flex flex-wrap items-center gap-3"
-        >
-          <Link
-            to="/contact"
-            className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-medium text-slate-900 shadow-[0_20px_60px_-20px_rgba(255,255,255,0.4)] transition-transform hover:-translate-y-0.5"
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.3 }}
+            className="mt-10 flex flex-col gap-3 sm:mt-12 sm:flex-row sm:flex-wrap sm:items-center"
           >
-            Start your project <span aria-hidden>→</span>
-          </Link>
-          <Link
-            to="/work"
-            className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 px-6 py-3 text-sm font-medium text-white backdrop-blur-md transition-colors hover:bg-white/10"
-          >
-            Explore our work
-          </Link>
-        </motion.div>
+            <Link
+              to="/contact"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-medium text-slate-900 shadow-[0_20px_60px_-20px_rgba(255,255,255,0.4)] transition-transform hover:-translate-y-0.5 sm:w-auto"
+            >
+              Start your project <span aria-hidden>→</span>
+            </Link>
+            <Link
+              to="/work"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/25 bg-white/5 px-6 py-3.5 text-sm font-medium text-white backdrop-blur-md transition-colors hover:bg-white/10 sm:w-auto"
+            >
+              Explore our work
+            </Link>
+          </motion.div>
+        </div>
       </div>
 
       {/* Scroll cue */}
