@@ -11,14 +11,57 @@ import { projects } from "@/lib/projects";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Vantarra Technologies — Websites & software that grow businesses" },
+      {
+        title:
+          "Vantarra Technologies — Web Development, Custom Software & Cybersecurity Company",
+      },
       {
         name: "description",
         content:
-          "A premium software studio building high-performance websites, web apps, and custom software for teams that want to stand out.",
+          "Vantarra Technologies builds high-performance websites, custom software, mobile apps, e-commerce stores, SaaS platforms, and cybersecurity solutions. Trusted web development and digital agency for startups and enterprises.",
       },
-      { property: "og:title", content: "Vantarra Technologies" },
-      { property: "og:description", content: "Premium websites, apps & custom software." },
+      {
+        property: "og:title",
+        content: "Vantarra Technologies — Web Development, Software & Cybersecurity",
+      },
+      {
+        property: "og:description",
+        content:
+          "Premium web development, custom software, mobile apps, SaaS, e-commerce, AI and cybersecurity — engineered for growth.",
+      },
+      { property: "og:url", content: "/" },
+      { name: "twitter:title", content: "Vantarra Technologies — Web & Software Development" },
+      {
+        name: "twitter:description",
+        content:
+          "Websites, custom software, mobile apps, e-commerce, SaaS, AI & cybersecurity for ambitious teams.",
+      },
+    ],
+    links: [{ rel: "canonical", href: "/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ProfessionalService",
+          name: "Vantarra Technologies",
+          description:
+            "Web development, custom software, mobile app development, e-commerce, SaaS, AI and cybersecurity services.",
+          areaServed: "Worldwide",
+          serviceType: [
+            "Web Development",
+            "Custom Software Development",
+            "Mobile App Development",
+            "E-commerce Development",
+            "SaaS Development",
+            "Cybersecurity Services",
+            "UI/UX Design",
+            "Cloud & DevOps",
+            "AI & Automation",
+            "Digital Marketing & SEO",
+          ],
+        }),
+      },
     ],
   }),
   component: Home,

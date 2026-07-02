@@ -7,15 +7,27 @@ import { Planner } from "@/components/site/Planner";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact — Vantarra Technologies" },
+      {
+        title:
+          "Contact Vantarra — Hire a Web Development, Software & Cybersecurity Team",
+      },
       {
         name: "description",
         content:
-          "Plan your project in four small steps. We reply personally within one business day.",
+          "Get a quote for web development, custom software, mobile apps, e-commerce, SaaS or cybersecurity. Vantarra Technologies replies personally within one business day.",
       },
-      { property: "og:title", content: "Contact — Vantarra Technologies" },
-      { property: "og:description", content: "Plan your project in four steps." },
+      {
+        property: "og:title",
+        content: "Contact Vantarra Technologies — Start Your Project",
+      },
+      {
+        property: "og:description",
+        content:
+          "Plan your website, app, software or security project with Vantarra. Reply within one business day.",
+      },
+      { property: "og:url", content: "/contact" },
     ],
+    links: [{ rel: "canonical", href: "/contact" }],
   }),
   component: ContactPage,
 });

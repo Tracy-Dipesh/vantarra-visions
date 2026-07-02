@@ -80,26 +80,27 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Vantarra Technologies — Websites & software that grow businesses" },
+      { title: "Vantarra Technologies — Web Development, Custom Software & Cybersecurity" },
       {
         name: "description",
         content:
-          "Vantarra Technologies is a premium software studio building high-performance websites, web apps, and custom software for teams that want to stand out.",
+          "Vantarra Technologies is a premium web development and software company building fast websites, custom web & mobile apps, e-commerce, SaaS, AI, and cybersecurity solutions for growing businesses worldwide.",
+      },
+      {
+        name: "keywords",
+        content:
+          "web development company, website design, custom software development, mobile app development, SaaS development, e-commerce development, cybersecurity services, penetration testing, cloud solutions, AI development, UI/UX design, digital marketing agency, SEO services, Next.js developers, React development, enterprise software, ERP, CRM, Vantarra, Vantarra Technologies",
       },
       { name: "author", content: "Vantarra Technologies" },
-      { property: "og:title", content: "Vantarra Technologies — Premium digital product studio" },
-      {
-        property: "og:description",
-        content:
-          "High-performance websites, scalable web apps, and custom software for ambitious teams.",
-      },
+      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
+      { name: "googlebot", content: "index, follow" },
+      { name: "theme-color", content: "#2563EB" },
+      { property: "og:site_name", content: "Vantarra Technologies" },
       { property: "og:type", content: "website" },
+      { property: "og:locale", content: "en_US" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Vantarra Technologies" },
-      {
-        name: "twitter:description",
-        content: "Premium digital product studio building websites, apps, and custom software.",
-      },
+      { name: "twitter:site", content: "@vantarra" },
+      { name: "twitter:creator", content: "@vantarra" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -109,6 +110,24 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
+      },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: "Vantarra Technologies",
+          url: "/",
+          logo: "/favicon.ico",
+          description:
+            "Premium web development, custom software, mobile app, and cybersecurity company helping businesses launch and scale digital products.",
+          sameAs: [
+            "https://www.linkedin.com/company/vantarra",
+            "https://twitter.com/vantarra",
+          ],
+        }),
       },
     ],
   }),

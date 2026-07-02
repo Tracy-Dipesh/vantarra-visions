@@ -8,15 +8,24 @@ import { Team } from "@/components/site/Team";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About — Vantarra Technologies" },
+      { title: "About Vantarra Technologies — Web Development & Software Company" },
       {
         name: "description",
         content:
-          "A small, senior studio of designers and engineers building high-performance digital products.",
+          "Learn about Vantarra Technologies — a premium web development, custom software and cybersecurity company. Senior designers, engineers and security experts building products that scale.",
       },
-      { property: "og:title", content: "About Vantarra Technologies" },
-      { property: "og:description", content: "Senior team, small studio, remote-first." },
+      {
+        property: "og:title",
+        content: "About Vantarra Technologies — Web & Software Development Company",
+      },
+      {
+        property: "og:description",
+        content:
+          "A senior team of designers, engineers and cybersecurity experts building high-performance digital products.",
+      },
+      { property: "og:url", content: "/about" },
     ],
+    links: [{ rel: "canonical", href: "/about" }],
   }),
   component: AboutPage,
 });

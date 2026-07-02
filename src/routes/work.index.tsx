@@ -12,15 +12,21 @@ const categories = ["All", "Web", "SaaS", "E-commerce", "Mobile"] as const;
 export const Route = createFileRoute("/work/")({
   head: () => ({
     meta: [
-      { title: "Work — Vantarra Technologies" },
+      { title: "Our Work — Websites, Apps, SaaS & E-commerce | Vantarra" },
       {
         name: "description",
         content:
-          "Selected case studies — websites, SaaS, e-commerce and mobile apps we've designed and shipped.",
+          "Explore Vantarra Technologies' portfolio of websites, SaaS platforms, e-commerce stores and mobile apps designed and engineered for growing brands.",
       },
       { property: "og:title", content: "Work — Vantarra Technologies" },
-      { property: "og:description", content: "Selected case studies from our studio." },
+      {
+        property: "og:description",
+        content:
+          "Case studies of websites, SaaS, e-commerce and mobile apps built by Vantarra Technologies.",
+      },
+      { property: "og:url", content: "/work" },
     ],
+    links: [{ rel: "canonical", href: "/work" }],
   }),
   component: WorkIndex,
 });
