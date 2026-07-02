@@ -91,10 +91,11 @@ export function Nav() {
               }`}
               activeProps={{
                 className: light
-                  ? "bg-white/15 text-white ring-1 ring-inset ring-white/20"
-                  : "bg-foreground text-background",
+                  ? "!bg-white/15 !text-white ring-1 ring-inset ring-white/20"
+                  : "!bg-foreground !text-background",
               }}
             >
+
               {l.label}
             </Link>
           ))}
