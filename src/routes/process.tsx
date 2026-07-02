@@ -35,6 +35,7 @@ function ProcessPage() {
           eyebrow="Process"
           title="A calm, opinionated way of building software."
           intro="Refined over 120+ projects. No surprises, no endless scope debates — just steady weekly progress you can actually see."
+          scene="orb"
         />
         <Process />
         <PageCTA />
