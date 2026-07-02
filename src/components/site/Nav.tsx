@@ -37,15 +37,13 @@ export function Nav() {
         <Link
           to="/"
           aria-label="Vantarra home"
-          className={`group flex items-center gap-2.5 py-2 transition-all ${
+          className={`group inline-flex items-center gap-2.5 py-2 leading-none transition-all ${
             light ? "text-white" : "text-foreground"
           }`}
-
-
         >
           <span
             aria-hidden
-            className="grid h-8 w-8 place-items-center rounded-full transition-transform group-hover:rotate-[8deg]"
+            className="inline-grid h-8 w-8 shrink-0 place-items-center rounded-full transition-transform group-hover:rotate-[8deg]"
             style={{
               background:
                 "conic-gradient(from 210deg at 50% 50%, #2563EB, #14B8A6, #2563EB)",
@@ -56,18 +54,21 @@ export function Nav() {
           >
             <span
               aria-hidden
-              className="h-2 w-2 rounded-full"
+              className="block h-2 w-2 rounded-full"
               style={{ background: light ? "rgba(255,255,255,0.95)" : "var(--background)" }}
             />
           </span>
-          <span className="text-[14px] font-semibold tracking-[-0.01em]">Vantarra</span>
-          <span
-            className={`hidden text-[13px] font-normal tracking-wide sm:inline ${
-              light ? "text-white/60" : "text-muted-foreground"
-            }`}
-          >
-            Technologies
+          <span className="flex items-baseline gap-1.5 leading-none">
+            <span className="text-[15px] font-semibold tracking-[-0.01em]">Vantarra</span>
+            <span
+              className={`hidden text-[13px] font-normal tracking-wide sm:inline ${
+                light ? "text-white/60" : "text-muted-foreground"
+              }`}
+            >
+              Technologies
+            </span>
           </span>
+
         </Link>
 
         {/* Center pill nav */}
