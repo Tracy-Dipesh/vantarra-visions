@@ -97,18 +97,26 @@ function CaseStudy() {
               )}
             </div>
             <div className="relative aspect-[16/9] overflow-hidden bg-white">
-              {p.preview ? (
+              {p.preview && (
                 <img
                   src={p.preview}
                   alt={`${p.name} — live website preview`}
                   loading="lazy"
                   decoding="async"
-                  className="h-full w-full object-cover object-top"
+                  className="absolute inset-0 h-full w-full object-cover object-top"
                 />
-              ) : (
-                <div className="p-10 sm:p-16" />
+              )}
+              {p.liveUrl && (
+                <iframe
+                  src={p.liveUrl}
+                  title={`${p.name} live site`}
+                  loading="lazy"
+                  sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
+                  className="absolute inset-0 h-full w-full border-0"
+                />
               )}
             </div>
+
           </div>
 
         </section>
