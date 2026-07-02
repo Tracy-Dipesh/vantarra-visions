@@ -9,15 +9,27 @@ import { Compare } from "@/components/site/Compare";
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "Services — Vantarra Technologies" },
+      {
+        title:
+          "Services — Web Development, Custom Software, Mobile Apps & Cybersecurity | Vantarra",
+      },
       {
         name: "description",
         content:
-          "Custom websites, full-stack apps, e-commerce, SaaS, mobile, ERP, design, AI, and cloud — from one senior team.",
+          "Full-service web development, custom software, mobile apps, SaaS, e-commerce, UI/UX, cloud, AI, cybersecurity and digital marketing — from one senior team at Vantarra Technologies.",
       },
-      { property: "og:title", content: "Services — Vantarra Technologies" },
-      { property: "og:description", content: "Twelve disciplines. One senior team." },
+      {
+        property: "og:title",
+        content: "Services — Web Development, Software & Cybersecurity | Vantarra",
+      },
+      {
+        property: "og:description",
+        content:
+          "Websites, custom software, mobile apps, SaaS, e-commerce, AI, cloud, cybersecurity and marketing — one senior team.",
+      },
+      { property: "og:url", content: "/services" },
     ],
+    links: [{ rel: "canonical", href: "/services" }],
   }),
   component: ServicesPage,
 });

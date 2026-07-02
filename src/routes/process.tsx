@@ -7,15 +7,21 @@ import { Process } from "@/components/site/Process";
 export const Route = createFileRoute("/process")({
   head: () => ({
     meta: [
-      { title: "Our process — Vantarra Technologies" },
+      { title: "Our Process — How Vantarra Builds Websites & Software" },
       {
         name: "description",
         content:
-          "A calm, opinionated process refined over 120+ projects — from discovery to launch and beyond.",
+          "See how Vantarra Technologies designs, develops, secures and launches websites, custom software and mobile apps — refined over 120+ projects.",
       },
-      { property: "og:title", content: "Our process — Vantarra Technologies" },
-      { property: "og:description", content: "How we work, step by step." },
+      { property: "og:title", content: "Our Process — Vantarra Technologies" },
+      {
+        property: "og:description",
+        content:
+          "A calm, opinionated process for building high-performance web, software and cybersecurity products.",
+      },
+      { property: "og:url", content: "/process" },
     ],
+    links: [{ rel: "canonical", href: "/process" }],
   }),
   component: ProcessPage,
 });
