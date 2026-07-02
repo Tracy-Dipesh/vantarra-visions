@@ -38,7 +38,7 @@ function BrowserFrame({ project }: { project: Project }) {
         )}
       </div>
       <div className="relative aspect-[16/10] overflow-hidden bg-white">
-        {project.preview ? (
+        {project.preview && (
           <img
             src={project.preview}
             alt={`${project.name} — live website preview`}
@@ -46,17 +46,18 @@ function BrowserFrame({ project }: { project: Project }) {
             decoding="async"
             className="absolute left-0 top-0 w-full will-change-transform transition-transform duration-[8000ms] ease-linear group-hover/frame:-translate-y-[calc(100%-100%*10/16)]"
           />
-        ) : (
-          <div className="grid h-full grid-cols-6 gap-3 p-8">
-            <div className="col-span-4 rounded-xl bg-white/70 p-5 backdrop-blur">
-              <div className="h-3 w-20 rounded bg-primary/70" />
-              <div className="mt-4 h-6 w-3/4 rounded bg-foreground/80" />
-              <div className="mt-2 h-6 w-1/2 rounded bg-foreground/70" />
-            </div>
-            <div className="col-span-2 rounded-xl bg-white/80" />
-          </div>
+        )}
+        {project.liveUrl && (
+          <iframe
+            src={project.liveUrl}
+            title={`${project.name} live site`}
+            loading="lazy"
+            sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
+            className="absolute inset-0 h-full w-full border-0"
+          />
         )}
       </div>
+
     </div>
   );
 }
