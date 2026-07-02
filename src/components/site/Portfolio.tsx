@@ -9,16 +9,33 @@ function BrowserFrame({ project }: { project: Project }) {
   const host = project.liveUrl ? project.liveUrl.replace(/^https?:\/\//, "").replace(/\/$/, "") : `${project.slug}.com`;
   return (
     <div
-      className="relative overflow-hidden rounded-2xl border border-border shadow-[0_30px_80px_-40px_rgba(17,24,39,0.35)]"
+      className="group/frame relative overflow-hidden rounded-2xl border border-border shadow-[0_30px_80px_-40px_rgba(17,24,39,0.35)]"
       style={{ background: project.cover }}
     >
-      <div className="flex items-center gap-1.5 border-b border-black/5 bg-white/70 px-4 py-3 backdrop-blur">
+      <div className="flex items-center gap-1.5 border-b border-black/5 bg-white/80 px-4 py-3 backdrop-blur">
         <span className="h-2.5 w-2.5 rounded-full bg-[#EF4444]" />
         <span className="h-2.5 w-2.5 rounded-full bg-[#F59E0B]" />
         <span className="h-2.5 w-2.5 rounded-full bg-[#10B981]" />
-        <span className="ml-3 flex items-center gap-1.5 truncate rounded-md bg-white px-2.5 py-1 text-[11px] text-muted-foreground">
+        <span className="ml-3 flex min-w-0 flex-1 items-center gap-1.5 truncate rounded-md bg-white px-2.5 py-1 text-[11px] text-muted-foreground">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> {host}
         </span>
+        <span className="ml-2 hidden items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-700 sm:inline-flex">
+          <span className="relative flex h-1.5 w-1.5">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
+            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
+          </span>
+          Live
+        </span>
+        {project.liveUrl && (
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="ml-2 hidden rounded-full border border-border bg-white px-2.5 py-1 text-[10px] font-medium text-foreground hover:bg-foreground hover:text-background sm:inline-flex"
+          >
+            Open ↗
+          </a>
+        )}
       </div>
       <div className="relative aspect-[16/10] overflow-hidden bg-white">
         {project.preview ? (
@@ -27,7 +44,7 @@ function BrowserFrame({ project }: { project: Project }) {
             alt={`${project.name} — live website preview`}
             loading="lazy"
             decoding="async"
-            className="h-full w-full object-cover object-top"
+            className="absolute left-0 top-0 w-full will-change-transform transition-transform duration-[8000ms] ease-linear group-hover/frame:-translate-y-[calc(100%-100%*10/16)]"
           />
         ) : (
           <div className="grid h-full grid-cols-6 gap-3 p-8">
@@ -43,6 +60,7 @@ function BrowserFrame({ project }: { project: Project }) {
     </div>
   );
 }
+
 
 
 export function Portfolio() {
