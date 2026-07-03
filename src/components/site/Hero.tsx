@@ -3,12 +3,12 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import studioPoster from "@/assets/studio.jpg";
 
-// Cinematic agency loop (Pexels, license-free). We ship a small mobile
-// variant + an HD desktop variant so the browser can pick the lightest one.
-const VIDEO_SRC_MOBILE =
-  "https://videos.pexels.com/video-files/3129671/3129671-sd_640_338_25fps.mp4";
-const VIDEO_SRC_DESKTOP =
-  "https://videos.pexels.com/video-files/3129671/3129671-hd_1280_720_25fps.mp4";
+// Cinematic ambient loop (Mixkit, free license). Mixkit allows hotlinking;
+// Pexels responds 403 to hotlinked video requests so we can't use it here.
+// Small mobile variant (~360p) + HD desktop variant (~720p) — we pick the
+// right one in JS since <source media> is unreliable inside <video>.
+const VIDEO_SRC_MOBILE = "https://assets.mixkit.co/videos/4990/4990-360.mp4";
+const VIDEO_SRC_DESKTOP = "https://assets.mixkit.co/videos/4990/4990-720.mp4";
 
 export function Hero() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
