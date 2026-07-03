@@ -8,6 +8,8 @@ export type Project = {
   category: "Web" | "SaaS" | "E-commerce" | "Mobile" | "Brand";
   cover: string;
   preview?: string; // live screenshot URL
+  hero?: string; // curated hero image
+
   description: string;
   challenge: string;
   solution: string;
