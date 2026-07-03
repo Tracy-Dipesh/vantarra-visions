@@ -165,14 +165,6 @@ export function Nav() {
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             className="mx-4 mt-3 overflow-hidden rounded-[28px] border border-border bg-background/95 shadow-[0_30px_80px_-30px_rgba(17,24,39,0.45)] backdrop-blur-xl md:hidden"
           >
-            <div className="flex items-center justify-between border-b border-border/60 px-5 py-3">
-              <span className="text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground">
-                Menu
-              </span>
-              <span className="text-[11px] text-muted-foreground/70">
-                Vantarra
-              </span>
-            </div>
             <ul className="flex flex-col p-2">
               {links.map((l, i) => (
                 <motion.li
