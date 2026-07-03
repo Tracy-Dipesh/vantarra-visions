@@ -24,7 +24,7 @@ export function Hero() {
           <video
             ref={videoRef}
             key={videoSrc}
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-cover [filter:grayscale(100%)_brightness(0.9)_contrast(1.05)]"
             src={videoSrc}
             autoPlay
             muted
