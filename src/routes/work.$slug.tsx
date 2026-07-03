@@ -66,13 +66,6 @@ function CaseStudy() {
             <Link to="/work" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
               <ArrowLeft className="h-4 w-4" /> All work
             </Link>
-            <div className="mt-8 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
-              <span className="rounded-full border border-border bg-card px-3 py-1">{p.industry}</span>
-              <span>·</span>
-              <span>{p.category}</span>
-              <span>·</span>
-              <span>{p.completedAt}</span>
-            </div>
             <h1 className="mt-6 text-balance text-5xl font-semibold leading-[1.02] tracking-[-0.03em] sm:text-6xl lg:text-7xl">
               {p.name}
             </h1>
