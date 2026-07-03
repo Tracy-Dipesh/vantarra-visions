@@ -94,7 +94,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "author", content: "Vantarra Technologies" },
       { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
       { name: "googlebot", content: "index, follow" },
-      { name: "theme-color", content: "#2563EB" },
+      { name: "theme-color", content: "#111111" },
       { property: "og:site_name", content: "Vantarra Technologies" },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "en_US" },
