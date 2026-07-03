@@ -101,6 +101,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@vantarra" },
       { name: "twitter:creator", content: "@vantarra" },
+      { property: "og:title", content: "Vantarra Technologies — Web Development, Custom Software & Cybersecurity" },
+      { name: "twitter:title", content: "Vantarra Technologies — Web Development, Custom Software & Cybersecurity" },
+      { name: "description", content: "Vantarra Digital Craft is a premium website showcasing Vantarra Technologies' software development and digital solutions." },
+      { property: "og:description", content: "Vantarra Digital Craft is a premium website showcasing Vantarra Technologies' software development and digital solutions." },
+      { name: "twitter:description", content: "Vantarra Digital Craft is a premium website showcasing Vantarra Technologies' software development and digital solutions." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/d5532f3f-5f67-459d-992a-c4f23160e7ce/id-preview-e68ca5b7--e0de7e48-0c63-423c-bd37-fa66f3f61946.lovable.app-1783085542550.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/d5532f3f-5f67-459d-992a-c4f23160e7ce/id-preview-e68ca5b7--e0de7e48-0c63-423c-bd37-fa66f3f61946.lovable.app-1783085542550.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
