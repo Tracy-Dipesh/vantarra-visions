@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import studioPoster from "@/assets/studio.jpg";
-import heroVideo from "@/assets/hero.mp4.asset.json";
+import heroVideo from "@/assets/hero-bg.mp4.asset.json";
 
 // User-provided cinematic loop, served via Lovable CDN.
 const VIDEO_SRC_MOBILE = heroVideo.url;
