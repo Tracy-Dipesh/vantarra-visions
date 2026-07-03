@@ -76,7 +76,7 @@ function WorkIndex() {
                   className="group block"
                 >
                   <div
-                    className="relative aspect-[16/11] overflow-hidden rounded-2xl border border-border transition-transform group-hover:-translate-y-1 group-hover:shadow-[0_30px_80px_-40px_rgba(17,24,39,0.35)]"
+                    className="relative aspect-[3/2] overflow-hidden rounded-none border border-border transition-transform group-hover:-translate-y-1 group-hover:shadow-[0_30px_80px_-40px_rgba(17,24,39,0.35)]"
                     style={{ background: p.cover }}
                   >
                     {p.preview ? (
