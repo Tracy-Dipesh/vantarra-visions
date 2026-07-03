@@ -54,23 +54,25 @@ export function Hero() {
           decoding="async"
           className="absolute inset-0 h-full w-full object-cover"
         />
-        {showVideo && (
+        {videoSrc && (
           <video
             ref={videoRef}
+            key={videoSrc}
             className="absolute inset-0 h-full w-full object-cover"
+            src={videoSrc}
             autoPlay
             muted
             loop
             playsInline
-            preload="none"
+            preload="auto"
             poster={studioPoster}
             aria-hidden="true"
-          >
-            {/* Browser picks the first matching <source> — mobile gets the
-                lightweight SD file, larger screens upgrade to HD. */}
-            <source src={VIDEO_SRC_MOBILE} type="video/mp4" media="(max-width: 640px)" />
-            <source src={VIDEO_SRC_DESKTOP} type="video/mp4" />
-          </video>
+            onCanPlay={(e) => {
+              // Some mobile browsers ignore autoPlay until an explicit call.
+              const v = e.currentTarget;
+              v.play().catch(() => {});
+            }}
+          />
         )}
       </div>
 
