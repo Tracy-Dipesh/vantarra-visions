@@ -1,3 +1,5 @@
+import fuuHero from "@/assets/fuu-hero.png.asset.json";
+
 export type Project = {
   slug: string;
   name: string;
