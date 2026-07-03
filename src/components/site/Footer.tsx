@@ -6,16 +6,6 @@ export function Footer() {
 
   return (
     <footer className="relative overflow-hidden border-t border-border bg-foreground text-background">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -top-40 left-1/2 h-[500px] w-[500px] -translate-x-1/2 rounded-full opacity-20 blur-3xl"
-        style={{ background: "radial-gradient(circle, #2563EB, transparent 70%)" }}
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -bottom-40 right-0 h-[500px] w-[500px] rounded-full opacity-15 blur-3xl"
-        style={{ background: "radial-gradient(circle, #14B8A6, transparent 70%)" }}
-      />
 
       <div className="container-narrow relative py-20">
         <div className="grid gap-14 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1.2fr]">
@@ -23,10 +13,7 @@ export function Footer() {
             <div className="flex items-center gap-2.5">
               <span
                 aria-hidden
-                className="inline-block h-7 w-7 rounded-lg"
-                style={{
-                  background: "conic-gradient(from 210deg at 50% 50%, #2563EB, #14B8A6, #2563EB)",
-                }}
+                className="inline-block h-7 w-7 rounded-lg bg-background"
               />
               <span className="text-[15px] font-semibold tracking-tight">Vantarra Technologies</span>
             </div>

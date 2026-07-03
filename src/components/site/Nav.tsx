@@ -47,17 +47,16 @@ export function Nav() {
             aria-hidden
             className="relative inline-grid h-8 w-8 shrink-0 place-items-center rounded-full transition-transform group-hover:rotate-[8deg]"
             style={{
-              background:
-                "conic-gradient(from 210deg at 50% 50%, #2563EB, #14B8A6, #2563EB)",
+              background: light ? "rgba(255,255,255,0.95)" : "var(--foreground)",
               boxShadow: light
-                ? "inset 0 0 0 2px rgba(255,255,255,0.9), 0 4px 14px -4px rgba(37,99,235,0.5)"
-                : "inset 0 0 0 2px var(--background), 0 4px 14px -4px rgba(37,99,235,0.35)",
+                ? "inset 0 0 0 2px rgba(255,255,255,0.9), 0 4px 14px -4px rgba(0,0,0,0.35)"
+                : "inset 0 0 0 2px var(--background), 0 4px 14px -4px rgba(0,0,0,0.25)",
             }}
           >
             <span
               aria-hidden
               className="block h-2 w-2 rounded-full"
-              style={{ background: light ? "rgba(255,255,255,0.95)" : "var(--background)" }}
+              style={{ background: light ? "var(--foreground)" : "var(--background)" }}
             />
           </span>
           <span className="flex items-baseline gap-1.5 leading-none">
