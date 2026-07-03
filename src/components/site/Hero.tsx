@@ -88,7 +88,7 @@ export function Hero() {
               <span
                 aria-hidden
                 className="absolute inset-x-0 -bottom-1 h-3 rounded-md sm:h-4"
-                style={{ background: "color-mix(in oklab, #14B8A6 55%, transparent)" }}
+                style={{ background: "rgba(255,255,255,0.25)" }}
               />
               <span className="relative">grow businesses.</span>
             </span>
