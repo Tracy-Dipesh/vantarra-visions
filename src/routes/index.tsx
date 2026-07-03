@@ -197,11 +197,9 @@ function Home() {
             </div>
           </div>
         </section>
-        <SectionDivider label="Words" />
 
         <Testimonials />
 
-        <SectionDivider label="Let's talk" />
 
         {/* Final CTA */}
         <section className="container-narrow py-16 sm:py-20">
