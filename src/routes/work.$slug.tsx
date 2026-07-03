@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { PageCTA } from "@/components/site/PageHeader";
+import { LivePreview } from "@/components/site/LivePreview";
 import { projects } from "@/lib/projects";
 
 export const Route = createFileRoute("/work/$slug")({
@@ -79,46 +80,24 @@ function CaseStudy() {
           </div>
         </section>
 
-        {/* Cover */}
+        {/* Live site preview */}
         <section className="container-narrow">
-          <div
-            className="relative overflow-hidden rounded-3xl border border-border shadow-[0_40px_100px_-40px_rgba(17,24,39,0.35)]"
-            style={{ background: p.cover }}
-          >
-            <div className="flex items-center gap-1.5 border-b border-black/5 bg-white/70 px-5 py-3 backdrop-blur">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#EF4444]" />
-              <span className="h-2.5 w-2.5 rounded-full bg-[#F59E0B]" />
-              <span className="h-2.5 w-2.5 rounded-full bg-[#10B981]" />
-              {p.liveUrl && (
-                <span className="ml-3 flex items-center gap-1.5 truncate rounded-md bg-white px-2.5 py-1 text-[11px] text-muted-foreground">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                  {p.liveUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")}
-                </span>
-              )}
-            </div>
-            <div className="relative aspect-[16/9] overflow-hidden bg-white">
+          {p.liveUrl ? (
+            <LivePreview url={p.liveUrl} name={p.name} poster={p.preview} />
+          ) : (
+            <div
+              className="relative aspect-[16/9] overflow-hidden rounded-3xl border border-border"
+              style={{ background: p.cover }}
+            >
               {p.preview && (
                 <img
                   src={p.preview}
-                  alt={`${p.name} — live website preview`}
-                  loading="lazy"
-                  decoding="async"
+                  alt={`${p.name} preview`}
                   className="absolute inset-0 h-full w-full object-cover object-top"
                 />
               )}
-              {p.liveUrl && (
-                <iframe
-                  src={p.liveUrl}
-                  title={`${p.name} live site`}
-                  loading="lazy"
-                  sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
-                  className="absolute inset-0 h-full w-full border-0"
-                />
-              )}
             </div>
-
-          </div>
-
+          )}
         </section>
 
         {/* Details */}
