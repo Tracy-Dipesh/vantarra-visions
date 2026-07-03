@@ -17,10 +17,12 @@ export function LivePreview({
   url,
   name,
   poster,
+  videoSrc,
 }: {
   url: string;
   name: string;
   poster?: string;
+  videoSrc?: string;
 }) {
   const [status, setStatus] = useState<Status>("loading");
   const [cacheBust, setCacheBust] = useState(0);
