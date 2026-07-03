@@ -197,11 +197,14 @@ function Home() {
             </div>
           </div>
         </section>
+        <SectionDivider label="Words" />
 
         <Testimonials />
 
+        <SectionDivider label="Let's talk" />
+
         {/* Final CTA */}
-        <section className="container-narrow py-24">
+        <section className="container-narrow py-16 sm:py-20">
           <div
             className="relative overflow-hidden rounded-3xl border border-border p-10 sm:p-16"
             style={{
