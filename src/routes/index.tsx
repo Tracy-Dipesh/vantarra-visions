@@ -156,7 +156,7 @@ function Home() {
             ))}
           </div>
         </section>
-        <SectionDivider label="Services" />
+        
 
         {/* Services quick nav */}
         <section className="bg-surface/40 py-16 sm:py-24">
