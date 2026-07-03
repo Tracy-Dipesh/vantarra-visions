@@ -2,13 +2,11 @@ import { motion } from "framer-motion";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import studioPoster from "@/assets/studio.jpg";
+import heroVideo from "@/assets/hero.mp4.asset.json";
 
-// Cinematic ambient loop (Mixkit, free license). Mixkit allows hotlinking;
-// Pexels responds 403 to hotlinked video requests so we can't use it here.
-// Small mobile variant (~360p) + HD desktop variant (~720p) — we pick the
-// right one in JS since <source media> is unreliable inside <video>.
-const VIDEO_SRC_MOBILE = "https://assets.mixkit.co/videos/4990/4990-360.mp4";
-const VIDEO_SRC_DESKTOP = "https://assets.mixkit.co/videos/4990/4990-720.mp4";
+// User-provided cinematic loop, served via Lovable CDN.
+const VIDEO_SRC_MOBILE = heroVideo.url;
+const VIDEO_SRC_DESKTOP = heroVideo.url;
 
 export function Hero() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
