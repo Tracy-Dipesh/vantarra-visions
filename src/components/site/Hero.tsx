@@ -3,16 +3,16 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import studioPoster from "@/assets/studio.jpg";
 
-// Cinematic agency loop (Pexels, license-free). We ship a small mobile
-// variant + an HD desktop variant so the browser can pick the lightest one.
-const VIDEO_SRC_MOBILE =
-  "https://videos.pexels.com/video-files/3129671/3129671-sd_640_338_25fps.mp4";
-const VIDEO_SRC_DESKTOP =
-  "https://videos.pexels.com/video-files/3129671/3129671-hd_1280_720_25fps.mp4";
+// Cinematic ambient loop (Mixkit, free license). Mixkit allows hotlinking;
+// Pexels responds 403 to hotlinked video requests so we can't use it here.
+// Small mobile variant (~360p) + HD desktop variant (~720p) — we pick the
+// right one in JS since <source media> is unreliable inside <video>.
+const VIDEO_SRC_MOBILE = "https://assets.mixkit.co/videos/4990/4990-360.mp4";
+const VIDEO_SRC_DESKTOP = "https://assets.mixkit.co/videos/4990/4990-720.mp4";
 
 export function Hero() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [showVideo, setShowVideo] = useState(false);
+  const [videoSrc, setVideoSrc] = useState<string | null>(null);
 
   useEffect(() => {
     // Respect reduced-motion + explicit data-saver / 2G-3G. Otherwise stream
@@ -22,8 +22,11 @@ export function Hero() {
     const slow = conn?.saveData || (conn?.effectiveType && /(^|-)2g/.test(conn.effectiveType));
     if (reduce || slow) return;
 
+    const pickSrc = () =>
+      window.matchMedia("(max-width: 640px)").matches ? VIDEO_SRC_MOBILE : VIDEO_SRC_DESKTOP;
+
     // Defer to after first paint so LCP text isn't blocked by the video fetch.
-    const attach = () => setShowVideo(true);
+    const attach = () => setVideoSrc(pickSrc());
     const w = window as Window & { requestIdleCallback?: (cb: () => void) => number };
     const id = w.requestIdleCallback
       ? w.requestIdleCallback(attach)
@@ -33,7 +36,6 @@ export function Hero() {
       if (winIdle.cancelIdleCallback) winIdle.cancelIdleCallback(id as number);
       else window.clearTimeout(id as number);
     };
-
   }, []);
 
   return (
@@ -52,23 +54,25 @@ export function Hero() {
           decoding="async"
           className="absolute inset-0 h-full w-full object-cover"
         />
-        {showVideo && (
+        {videoSrc && (
           <video
             ref={videoRef}
+            key={videoSrc}
             className="absolute inset-0 h-full w-full object-cover"
+            src={videoSrc}
             autoPlay
             muted
             loop
             playsInline
-            preload="none"
+            preload="auto"
             poster={studioPoster}
             aria-hidden="true"
-          >
-            {/* Browser picks the first matching <source> — mobile gets the
-                lightweight SD file, larger screens upgrade to HD. */}
-            <source src={VIDEO_SRC_MOBILE} type="video/mp4" media="(max-width: 640px)" />
-            <source src={VIDEO_SRC_DESKTOP} type="video/mp4" />
-          </video>
+            onCanPlay={(e) => {
+              // Some mobile browsers ignore autoPlay until an explicit call.
+              const v = e.currentTarget;
+              v.play().catch(() => {});
+            }}
+          />
         )}
       </div>
 
