@@ -12,7 +12,7 @@ const VIDEO_SRC_DESKTOP = "https://assets.mixkit.co/videos/4990/4990-720.mp4";
 
 export function Hero() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [showVideo, setShowVideo] = useState(false);
+  const [videoSrc, setVideoSrc] = useState<string | null>(null);
 
   useEffect(() => {
     // Respect reduced-motion + explicit data-saver / 2G-3G. Otherwise stream
@@ -22,8 +22,11 @@ export function Hero() {
     const slow = conn?.saveData || (conn?.effectiveType && /(^|-)2g/.test(conn.effectiveType));
     if (reduce || slow) return;
 
+    const pickSrc = () =>
+      window.matchMedia("(max-width: 640px)").matches ? VIDEO_SRC_MOBILE : VIDEO_SRC_DESKTOP;
+
     // Defer to after first paint so LCP text isn't blocked by the video fetch.
-    const attach = () => setShowVideo(true);
+    const attach = () => setVideoSrc(pickSrc());
     const w = window as Window & { requestIdleCallback?: (cb: () => void) => number };
     const id = w.requestIdleCallback
       ? w.requestIdleCallback(attach)
@@ -33,7 +36,6 @@ export function Hero() {
       if (winIdle.cancelIdleCallback) winIdle.cancelIdleCallback(id as number);
       else window.clearTimeout(id as number);
     };
-
   }, []);
 
   return (
