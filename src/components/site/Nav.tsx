@@ -56,7 +56,7 @@ export function Nav() {
             <span
               aria-hidden
               className="block h-2 w-2 rounded-full"
-              style={{ background: light ? "rgba(255,255,255,0.95)" : "var(--background)", display: "none" }}
+              style={{ background: light ? "var(--foreground)" : "var(--background)" }}
             />
           </span>
           <span className="flex items-baseline gap-1.5 leading-none">
