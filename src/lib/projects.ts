@@ -1,4 +1,5 @@
 import fuuHero from "@/assets/fuu-hero.png.asset.json";
+import fuuPreview from "@/assets/fuu-preview.mp4.asset.json";
 
 export type Project = {
   slug: string;
@@ -8,6 +9,7 @@ export type Project = {
   category: "Web" | "SaaS" | "E-commerce" | "Mobile" | "Brand";
   cover: string;
   preview?: string; // live screenshot URL
+  previewVideo?: string; // optional walkthrough video used instead of the iframe
   hero?: string; // curated hero image
 
   description: string;
