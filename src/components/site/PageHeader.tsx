@@ -72,22 +72,22 @@ export function PageCTA({
   body?: string;
 }) {
   return (
-    <section className="container-narrow py-24">
+    <section className="container-narrow py-16 sm:py-24">
       <div
-        className="relative overflow-hidden rounded-3xl border border-border p-10 sm:p-14"
+        className="relative overflow-hidden rounded-2xl border border-border p-6 sm:rounded-3xl sm:p-10 lg:p-14"
         style={{
           background:
             "radial-gradient(600px 300px at 20% 20%, oklch(0.94 0.03 240 / 0.55), transparent 60%), radial-gradient(500px 300px at 80% 80%, oklch(0.94 0.05 190 / 0.55), transparent 60%), var(--card)",
         }}
       >
-        <div className="flex flex-wrap items-end justify-between gap-8">
+        <div className="flex flex-col gap-6 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-8">
           <div className="max-w-xl">
-            <h2 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
+            <h2 className="text-balance text-2xl font-semibold tracking-tight sm:text-3xl lg:text-4xl">
               {title}
             </h2>
-            <p className="mt-4 text-muted-foreground">{body}</p>
+            <p className="mt-3 text-[15px] text-muted-foreground sm:mt-4 sm:text-base">{body}</p>
           </div>
-          <Link to="/contact" className="btn-primary">
+          <Link to="/contact" className="btn-primary w-full justify-center sm:w-auto">
             Start a project <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
