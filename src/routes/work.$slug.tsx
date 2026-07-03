@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { PageCTA } from "@/components/site/PageHeader";
+import { LivePreview } from "@/components/site/LivePreview";
 import { projects } from "@/lib/projects";
 
 export const Route = createFileRoute("/work/$slug")({
