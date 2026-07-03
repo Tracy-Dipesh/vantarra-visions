@@ -29,11 +29,7 @@ export function PageHeader({ eyebrow, title, intro }: Props) {
             <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground backdrop-blur">
               <span
                 aria-hidden
-                className="inline-block h-1.5 w-1.5 rounded-full"
-                style={{
-                  background:
-                    "conic-gradient(from 210deg at 50% 50%, #2563EB, #14B8A6, #2563EB)",
-                }}
+                className="inline-block h-1.5 w-1.5 rounded-full bg-foreground"
               />
               {eyebrow}
             </span>
