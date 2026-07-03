@@ -62,14 +62,6 @@ export function Hero() {
         className="absolute inset-0 -z-10"
         style={{
           background:
-            "radial-gradient(75% 60% at 15% 30%, rgba(37,99,235,0.28) 0%, transparent 60%), radial-gradient(60% 55% at 88% 82%, rgba(20,184,166,0.26) 0%, transparent 60%)",
-        }}
-      />
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10"
-        style={{
-          background:
             "radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(0,0,0,0.55) 100%)",
         }}
       />
