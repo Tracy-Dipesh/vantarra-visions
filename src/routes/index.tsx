@@ -157,7 +157,7 @@ function Home() {
             <div className="grid gap-14 lg:grid-cols-2 lg:gap-24">
               {/* Left: intro */}
               <div className="space-y-7">
-                <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-teal-600">
+                <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-slate-900">
                   Services
                 </span>
                 <h2 className="text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
@@ -166,7 +166,7 @@ function Home() {
                     senior team.
                     <span
                       aria-hidden
-                      className="absolute inset-x-0 bottom-1 h-1 rounded-sm bg-teal-400/40"
+                      className="absolute inset-x-0 bottom-1 h-1 rounded-sm bg-slate-900/20"
                     />
                   </span>
                 </h2>
@@ -176,7 +176,7 @@ function Home() {
                 </p>
                 <Link
                   to="/services"
-                  className="group inline-flex items-center gap-3 rounded-full bg-blue-600 px-8 py-4 text-sm font-semibold text-white transition-colors hover:bg-blue-500"
+                  className="group inline-flex items-center gap-3 rounded-full bg-slate-900 px-8 py-4 text-sm font-semibold text-white transition-colors hover:bg-slate-800"
                 >
                   Explore services
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -203,7 +203,7 @@ function Home() {
                     transition={{ duration: 0.5, delay: i * 0.05, ease: "easeOut" }}
                     className="group flex items-baseline gap-6 py-5"
                   >
-                    <span className="font-mono text-[10px] text-slate-400 transition-colors group-hover:text-teal-600">
+                    <span className="font-mono text-[10px] text-slate-400 transition-colors group-hover:text-slate-900">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <h3 className="text-xl font-medium text-slate-700 transition-colors group-hover:text-slate-900 sm:text-2xl">
@@ -211,7 +211,7 @@ function Home() {
                     </h3>
                   </motion.li>
                 ))}
-                <li aria-hidden className="mt-1 h-px w-12 bg-teal-500/40" />
+                <li aria-hidden className="mt-1 h-px w-12 bg-slate-900/30" />
               </ul>
             </div>
           </div>
