@@ -19,14 +19,6 @@ export function PageHeader({ eyebrow, title, intro }: Props) {
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 grid-lines opacity-30" />
 
       <div className="container-narrow pb-20 sm:pb-24">
-        <nav
-          aria-label="Breadcrumb"
-          className="mb-8 flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-muted-foreground"
-        >
-          <Link to="/" className="hover:text-foreground">Home</Link>
-          <span aria-hidden className="text-border">/</span>
-          <span className="text-foreground">{eyebrow}</span>
-        </nav>
 
         <motion.h1
           initial={{ opacity: 0, y: 16 }}
