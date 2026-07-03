@@ -3,9 +3,11 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import studioPoster from "@/assets/studio.jpg";
 
-// Lighter 720p source keeps the hero pixel-perfect on desktop while cutting
-// several MB off the first-view network cost vs. the 1080p variant.
-const VIDEO_SRC =
+// Cinematic agency loop (Pexels, license-free). We ship a small mobile
+// variant + an HD desktop variant so the browser can pick the lightest one.
+const VIDEO_SRC_MOBILE =
+  "https://videos.pexels.com/video-files/3129671/3129671-sd_640_338_25fps.mp4";
+const VIDEO_SRC_DESKTOP =
   "https://videos.pexels.com/video-files/3129671/3129671-hd_1280_720_25fps.mp4";
 
 export function Hero() {
@@ -13,20 +15,19 @@ export function Hero() {
   const [showVideo, setShowVideo] = useState(false);
 
   useEffect(() => {
-    // Skip video entirely for reduced-motion users, small screens, or slow
-    // connections. Poster image alone still looks premium and saves bandwidth.
+    // Respect reduced-motion + explicit data-saver / 2G-3G. Otherwise stream
+    // the video on every device (mobile uses the sub-1MB SD variant below).
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const small = window.matchMedia("(max-width: 640px)").matches;
     const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-    const slow = conn?.saveData || (conn?.effectiveType && /2g|3g/.test(conn.effectiveType));
-    if (reduce || small || slow) return;
+    const slow = conn?.saveData || (conn?.effectiveType && /(^|-)2g/.test(conn.effectiveType));
+    if (reduce || slow) return;
 
-    // Defer to after first paint so the LCP text isn't blocked by the video fetch.
+    // Defer to after first paint so LCP text isn't blocked by the video fetch.
     const attach = () => setShowVideo(true);
     const w = window as Window & { requestIdleCallback?: (cb: () => void) => number };
     const id = w.requestIdleCallback
       ? w.requestIdleCallback(attach)
-      : window.setTimeout(attach, 300);
+      : window.setTimeout(attach, 250);
     return () => {
       const winIdle = window as unknown as { cancelIdleCallback?: (id: number) => void };
       if (winIdle.cancelIdleCallback) winIdle.cancelIdleCallback(id as number);
@@ -63,7 +64,10 @@ export function Hero() {
             poster={studioPoster}
             aria-hidden="true"
           >
-            <source src={VIDEO_SRC} type="video/mp4" />
+            {/* Browser picks the first matching <source> — mobile gets the
+                lightweight SD file, larger screens upgrade to HD. */}
+            <source src={VIDEO_SRC_MOBILE} type="video/mp4" media="(max-width: 640px)" />
+            <source src={VIDEO_SRC_DESKTOP} type="video/mp4" />
           </video>
         )}
       </div>
