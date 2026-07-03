@@ -156,9 +156,10 @@ function Home() {
             ))}
           </div>
         </section>
+        <SectionDivider label="Services" />
 
         {/* Services quick nav */}
-        <section className="border-t border-border bg-surface/40 py-28 sm:py-36">
+        <section className="bg-surface/40 py-16 sm:py-24">
           <div className="container-narrow">
             <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
               <div>
