@@ -42,16 +42,8 @@ export function Hero() {
       className="relative isolate w-full overflow-hidden"
       aria-label="Vantarra Technologies — building websites that grow businesses"
     >
-      {/* Poster + optional video, full-bleed */}
+      {/* Full-bleed background video (no poster / no fallback image) */}
       <div className="absolute inset-0 -z-20 bg-slate-950">
-        <img
-          src={studioPoster}
-          alt=""
-          aria-hidden="true"
-          fetchPriority="high"
-          decoding="async"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
         {videoSrc && (
           <video
             ref={videoRef}
@@ -63,10 +55,8 @@ export function Hero() {
             loop
             playsInline
             preload="auto"
-            poster={studioPoster}
             aria-hidden="true"
             onCanPlay={(e) => {
-              // Some mobile browsers ignore autoPlay until an explicit call.
               const v = e.currentTarget;
               v.play().catch(() => {});
             }}
