@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "@tanstack/react-router";
-import { useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import heroVideo from "@/assets/hero-bg.mp4.asset.json";
 
 // User-provided cinematic loop, served via Lovable CDN.
@@ -8,9 +8,36 @@ const VIDEO_SRC = heroVideo.url;
 
 export function Hero() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  // Start the video source immediately — no poster image, no idle delay,
-  // so nothing else appears in the background before playback begins.
-  const [videoSrc] = useState<string>(VIDEO_SRC);
+
+  // iOS Safari requires muted to be set on the element (not just via attribute)
+  // before autoplay is allowed. Force it + attempt play after mount.
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.muted = true;
+    v.defaultMuted = true;
+    v.setAttribute("muted", "");
+    v.setAttribute("playsinline", "");
+    v.setAttribute("webkit-playsinline", "");
+    const tryPlay = () => v.play().catch(() => {});
+    tryPlay();
+    v.addEventListener("loadedmetadata", tryPlay);
+    v.addEventListener("canplay", tryPlay);
+    // Kickstart playback on the first user gesture as a last resort.
+    const onGesture = () => {
+      tryPlay();
+      window.removeEventListener("touchstart", onGesture);
+      window.removeEventListener("click", onGesture);
+    };
+    window.addEventListener("touchstart", onGesture, { passive: true });
+    window.addEventListener("click", onGesture);
+    return () => {
+      v.removeEventListener("loadedmetadata", tryPlay);
+      v.removeEventListener("canplay", tryPlay);
+      window.removeEventListener("touchstart", onGesture);
+      window.removeEventListener("click", onGesture);
+    };
+  }, []);
 
   return (
     <section
@@ -20,25 +47,22 @@ export function Hero() {
     >
       {/* Full-bleed background video (no poster / no fallback image) */}
       <div className="absolute inset-0 -z-20 bg-slate-950">
-        {videoSrc && (
-          <video
-            ref={videoRef}
-            key={videoSrc}
-            className="absolute inset-0 h-full w-full object-cover [filter:grayscale(100%)_brightness(0.9)_contrast(1.05)]"
-            src={videoSrc}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            aria-hidden="true"
-            onCanPlay={(e) => {
-              const v = e.currentTarget;
-              v.play().catch(() => {});
-            }}
-          />
-        )}
+        <video
+          ref={videoRef}
+          className="absolute inset-0 h-full w-full object-cover [filter:grayscale(100%)_brightness(0.9)_contrast(1.05)]"
+          src={VIDEO_SRC}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          controls={false}
+          disablePictureInPicture
+          disableRemotePlayback
+          aria-hidden="true"
+        />
       </div>
+
 
       {/* Readability overlays — layered for depth + contrast at every size */}
       <div
