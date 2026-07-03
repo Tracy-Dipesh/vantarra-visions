@@ -77,7 +77,7 @@ function Home() {
         <TrustBar />
 
         {/* Featured work teaser */}
-        <section className="container-narrow py-28 sm:py-36">
+        <section className="container-narrow py-16 sm:py-24">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-2xl">
               <span className="eyebrow">Featured work</span>
