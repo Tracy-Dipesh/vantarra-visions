@@ -152,25 +152,25 @@ function Home() {
         
 
         {/* Services — editorial typographic list */}
-        <section className="bg-zinc-950 py-20 text-white sm:py-28 lg:py-32">
+        <section className="bg-white py-20 text-slate-900 sm:py-28 lg:py-32">
           <div className="container-narrow">
             <div className="grid gap-14 lg:grid-cols-2 lg:gap-24">
               {/* Left: intro */}
               <div className="space-y-7">
-                <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-teal-400">
+                <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-teal-600">
                   Services
                 </span>
-                <h2 className="text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
+                <h2 className="text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
                   End-to-end product work, from one{" "}
                   <span className="relative inline-block">
                     senior team.
                     <span
                       aria-hidden
-                      className="absolute inset-x-0 bottom-1 h-1 rounded-sm bg-teal-400/30"
+                      className="absolute inset-x-0 bottom-1 h-1 rounded-sm bg-teal-400/40"
                     />
                   </span>
                 </h2>
-                <p className="max-w-md text-base leading-relaxed text-zinc-400 sm:text-lg">
+                <p className="max-w-md text-base leading-relaxed text-slate-600 sm:text-lg">
                   Websites, apps, e-commerce, SaaS, ERP — twelve disciplines under
                   one roof, led by the people building them.
                 </p>
@@ -184,7 +184,7 @@ function Home() {
               </div>
 
               {/* Right: numbered disciplines list */}
-              <ul className="divide-y divide-zinc-800">
+              <ul className="divide-y divide-slate-200">
                 {[
                   "Custom websites",
                   "Full-stack development",
@@ -203,15 +203,15 @@ function Home() {
                     transition={{ duration: 0.5, delay: i * 0.05, ease: "easeOut" }}
                     className="group flex items-baseline gap-6 py-5"
                   >
-                    <span className="font-mono text-[10px] text-zinc-600 transition-colors group-hover:text-teal-400">
+                    <span className="font-mono text-[10px] text-slate-400 transition-colors group-hover:text-teal-600">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <h3 className="text-xl font-medium text-zinc-300 transition-colors group-hover:text-white sm:text-2xl">
+                    <h3 className="text-xl font-medium text-slate-700 transition-colors group-hover:text-slate-900 sm:text-2xl">
                       {s}
                     </h3>
                   </motion.li>
                 ))}
-                <li aria-hidden className="mt-1 h-px w-12 bg-teal-400/30" />
+                <li aria-hidden className="mt-1 h-px w-12 bg-teal-500/40" />
               </ul>
             </div>
           </div>
