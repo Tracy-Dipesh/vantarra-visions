@@ -77,7 +77,7 @@ function Home() {
         <TrustBar />
 
         {/* Featured work teaser */}
-        <section className="container-narrow py-28 sm:py-36">
+        <section className="container-narrow py-16 sm:py-24">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-2xl">
               <span className="eyebrow">Featured work</span>
@@ -156,9 +156,10 @@ function Home() {
             ))}
           </div>
         </section>
+        <SectionDivider label="Services" />
 
         {/* Services quick nav */}
-        <section className="border-t border-border bg-surface/40 py-28 sm:py-36">
+        <section className="bg-surface/40 py-16 sm:py-24">
           <div className="container-narrow">
             <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
               <div>
@@ -196,11 +197,14 @@ function Home() {
             </div>
           </div>
         </section>
+        <SectionDivider label="Words" />
 
         <Testimonials />
 
+        <SectionDivider label="Let's talk" />
+
         {/* Final CTA */}
-        <section className="container-narrow py-24">
+        <section className="container-narrow py-16 sm:py-20">
           <div
             className="relative overflow-hidden rounded-3xl border border-border p-10 sm:p-16"
             style={{
@@ -229,5 +233,26 @@ function Home() {
       </main>
       <Footer />
     </>
+  );
+}
+
+function SectionDivider({ label }: { label: string }) {
+  return (
+    <div aria-hidden className="container-narrow">
+      <div className="flex items-center gap-4 py-2 sm:py-3">
+        <span className="h-px flex-1 bg-gradient-to-r from-transparent via-border to-border" />
+        <span className="inline-flex items-center gap-2 rounded-full border border-border bg-background/70 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.22em] text-muted-foreground backdrop-blur">
+          <span
+            className="inline-block h-1.5 w-1.5 rounded-full"
+            style={{
+              background:
+                "conic-gradient(from 210deg at 50% 50%, #2563EB, #14B8A6, #2563EB)",
+            }}
+          />
+          {label}
+        </span>
+        <span className="h-px flex-1 bg-gradient-to-l from-transparent via-border to-border" />
+      </div>
+    </div>
   );
 }
