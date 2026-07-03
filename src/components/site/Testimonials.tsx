@@ -50,7 +50,19 @@ export function Testimonials() {
         </div>
       </div>
 
-      <div className="relative mt-14 overflow-hidden">
+      {/* Mobile: native touch-swipe carousel with snap */}
+      <div className="relative mt-14 md:hidden">
+        <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-5 pb-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+          {items.map((t, i) => (
+            <div key={i} className="snap-center shrink-0">
+              <Card t={t} />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Desktop: auto-scrolling marquee */}
+      <div className="relative mt-14 hidden overflow-hidden md:block">
         <motion.div
           className="flex gap-6 pl-6 pr-6"
           animate={{ x: ["0%", "-50%"] }}
