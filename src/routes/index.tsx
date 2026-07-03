@@ -151,24 +151,40 @@ function Home() {
         </section>
         
 
-        {/* Services quick nav */}
-        <section className="bg-surface/40 py-16 sm:py-24">
+        {/* Services — editorial typographic list */}
+        <section className="bg-zinc-950 py-20 text-white sm:py-28 lg:py-32">
           <div className="container-narrow">
-            <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
-              <div>
-                <span className="eyebrow">Services</span>
-                <h2 className="mt-4 text-balance text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">
-                  End-to-end product work, from one senior team.
+            <div className="grid gap-14 lg:grid-cols-2 lg:gap-24">
+              {/* Left: intro */}
+              <div className="space-y-7">
+                <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-teal-400">
+                  Services
+                </span>
+                <h2 className="text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
+                  End-to-end product work, from one{" "}
+                  <span className="relative inline-block">
+                    senior team.
+                    <span
+                      aria-hidden
+                      className="absolute inset-x-0 bottom-1 h-1 rounded-sm bg-teal-400/30"
+                    />
+                  </span>
                 </h2>
-                <p className="mt-6 max-w-md text-muted-foreground">
+                <p className="max-w-md text-base leading-relaxed text-zinc-400 sm:text-lg">
                   Websites, apps, e-commerce, SaaS, ERP — twelve disciplines under
                   one roof, led by the people building them.
                 </p>
-                <Link to="/services" className="btn-primary mt-8">
-                  Explore services <ArrowRight className="h-4 w-4" />
+                <Link
+                  to="/services"
+                  className="group inline-flex items-center gap-3 rounded-full bg-blue-600 px-8 py-4 text-sm font-semibold text-white transition-colors hover:bg-blue-500"
+                >
+                  Explore services
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
               </div>
-              <ul className="grid grid-cols-2 gap-3 sm:grid-cols-2">
+
+              {/* Right: numbered disciplines list */}
+              <ul className="divide-y divide-zinc-800">
                 {[
                   "Custom websites",
                   "Full-stack development",
@@ -178,18 +194,29 @@ function Home() {
                   "ERP & CRM",
                   "UI/UX design",
                   "AI integration",
-                ].map((s) => (
-                  <li
+                ].map((s, i) => (
+                  <motion.li
                     key={s}
-                    className="rounded-xl border border-border bg-card px-5 py-4 text-[15px]"
+                    initial={{ opacity: 0, y: 12 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-80px" }}
+                    transition={{ duration: 0.5, delay: i * 0.05, ease: "easeOut" }}
+                    className="group flex items-baseline gap-6 py-5"
                   >
-                    {s}
-                  </li>
+                    <span className="font-mono text-[10px] text-zinc-600 transition-colors group-hover:text-teal-400">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <h3 className="text-xl font-medium text-zinc-300 transition-colors group-hover:text-white sm:text-2xl">
+                      {s}
+                    </h3>
+                  </motion.li>
                 ))}
+                <li aria-hidden className="mt-1 h-px w-12 bg-teal-400/30" />
               </ul>
             </div>
           </div>
         </section>
+
 
         <Testimonials />
 
