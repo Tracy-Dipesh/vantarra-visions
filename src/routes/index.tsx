@@ -227,7 +227,7 @@ function Home() {
             className="relative overflow-hidden rounded-3xl border border-border p-10 sm:p-16"
             style={{
               background:
-                "radial-gradient(600px 300px at 20% 20%, oklch(0.94 0.03 240 / 0.55), transparent 60%), radial-gradient(500px 300px at 80% 80%, oklch(0.94 0.05 190 / 0.55), transparent 60%), var(--card)",
+                "radial-gradient(600px 300px at 20% 20%, oklch(0.95 0 0 / 0.7), transparent 60%), radial-gradient(500px 300px at 80% 80%, oklch(0.92 0 0 / 0.6), transparent 60%), var(--card)",
             }}
           >
             <div className="max-w-2xl">
