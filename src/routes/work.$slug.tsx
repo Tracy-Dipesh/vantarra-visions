@@ -76,7 +76,7 @@ function CaseStudy() {
         {/* Live site preview */}
         <section className="container-narrow">
           {p.liveUrl ? (
-            <LivePreview url={p.liveUrl} name={p.name} poster={p.preview} />
+            <LivePreview url={p.liveUrl} name={p.name} poster={p.preview} videoSrc={p.previewVideo} />
           ) : (
             <div
               className="relative aspect-[16/9] overflow-hidden rounded-3xl border border-border"
