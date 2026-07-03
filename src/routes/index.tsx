@@ -234,23 +234,3 @@ function Home() {
   );
 }
 
-function SectionDivider({ label }: { label: string }) {
-  return (
-    <div aria-hidden className="container-narrow">
-      <div className="flex items-center gap-4 py-2 sm:py-3">
-        <span className="h-px flex-1 bg-gradient-to-r from-transparent via-border to-border" />
-        <span className="inline-flex items-center gap-2 rounded-full border border-border bg-background/70 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.22em] text-muted-foreground backdrop-blur">
-          <span
-            className="inline-block h-1.5 w-1.5 rounded-full"
-            style={{
-              background:
-                "conic-gradient(from 210deg at 50% 50%, #2563EB, #14B8A6, #2563EB)",
-            }}
-          />
-          {label}
-        </span>
-        <span className="h-px flex-1 bg-gradient-to-l from-transparent via-border to-border" />
-      </div>
-    </div>
-  );
-}
