@@ -1,40 +1,16 @@
 import { motion } from "framer-motion";
 import { Link } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
-import studioPoster from "@/assets/studio.jpg";
+import { useRef, useState } from "react";
 import heroVideo from "@/assets/hero-bg.mp4.asset.json";
 
 // User-provided cinematic loop, served via Lovable CDN.
-const VIDEO_SRC_MOBILE = heroVideo.url;
-const VIDEO_SRC_DESKTOP = heroVideo.url;
+const VIDEO_SRC = heroVideo.url;
 
 export function Hero() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [videoSrc, setVideoSrc] = useState<string | null>(null);
-
-  useEffect(() => {
-    // Respect reduced-motion + explicit data-saver / 2G-3G. Otherwise stream
-    // the video on every device (mobile uses the sub-1MB SD variant below).
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-    const slow = conn?.saveData || (conn?.effectiveType && /(^|-)2g/.test(conn.effectiveType));
-    if (reduce || slow) return;
-
-    const pickSrc = () =>
-      window.matchMedia("(max-width: 640px)").matches ? VIDEO_SRC_MOBILE : VIDEO_SRC_DESKTOP;
-
-    // Defer to after first paint so LCP text isn't blocked by the video fetch.
-    const attach = () => setVideoSrc(pickSrc());
-    const w = window as Window & { requestIdleCallback?: (cb: () => void) => number };
-    const id = w.requestIdleCallback
-      ? w.requestIdleCallback(attach)
-      : window.setTimeout(attach, 250);
-    return () => {
-      const winIdle = window as unknown as { cancelIdleCallback?: (id: number) => void };
-      if (winIdle.cancelIdleCallback) winIdle.cancelIdleCallback(id as number);
-      else window.clearTimeout(id as number);
-    };
-  }, []);
+  // Start the video source immediately — no poster image, no idle delay,
+  // so nothing else appears in the background before playback begins.
+  const [videoSrc] = useState<string>(VIDEO_SRC);
 
   return (
     <section
@@ -42,16 +18,8 @@ export function Hero() {
       className="relative isolate w-full overflow-hidden"
       aria-label="Vantarra Technologies — building websites that grow businesses"
     >
-      {/* Poster + optional video, full-bleed */}
+      {/* Full-bleed background video (no poster / no fallback image) */}
       <div className="absolute inset-0 -z-20 bg-slate-950">
-        <img
-          src={studioPoster}
-          alt=""
-          aria-hidden="true"
-          fetchPriority="high"
-          decoding="async"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
         {videoSrc && (
           <video
             ref={videoRef}
@@ -63,10 +31,8 @@ export function Hero() {
             loop
             playsInline
             preload="auto"
-            poster={studioPoster}
             aria-hidden="true"
             onCanPlay={(e) => {
-              // Some mobile browsers ignore autoPlay until an explicit call.
               const v = e.currentTarget;
               v.play().catch(() => {});
             }}
