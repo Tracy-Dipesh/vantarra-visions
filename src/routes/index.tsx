@@ -120,13 +120,6 @@ function Home() {
                           aria-hidden
                           className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"
                         />
-                        <div className="absolute left-5 top-5 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-2.5 py-1 text-[10px] font-medium uppercase tracking-widest text-white backdrop-blur">
-                          <span className="relative flex h-1.5 w-1.5">
-                            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-300 opacity-75" />
-                            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                          </span>
-                          Live
-                        </div>
                         <div className="absolute inset-x-5 bottom-5 text-white">
                           <div className="text-[10px] font-medium uppercase tracking-widest text-white/70">
                             {p.industry}
