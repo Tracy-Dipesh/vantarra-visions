@@ -37,7 +37,7 @@ export function TrustBar() {
   return (
     <section className="relative border-y border-border bg-surface/60">
       <div className="container-narrow py-14">
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4">
           {stats.map((s, i) => (
             <motion.div
               key={s.label}
@@ -45,11 +45,12 @@ export function TrustBar() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.05 }}
+              className="min-w-0 border-l border-border pl-4 sm:pl-5"
             >
-              <div className="text-4xl font-semibold tracking-tight sm:text-5xl">
+              <div className="text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
                 <Counter to={s.value} suffix={s.suffix} />
               </div>
-              <div className="mt-2 text-sm text-muted-foreground">{s.label}</div>
+              <div className="mt-2 text-xs text-muted-foreground sm:text-sm">{s.label}</div>
             </motion.div>
           ))}
         </div>
