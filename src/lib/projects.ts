@@ -1,3 +1,5 @@
+import fuuHero from "@/assets/fuu-hero.png.asset.json";
+
 export type Project = {
   slug: string;
   name: string;
@@ -6,6 +8,8 @@ export type Project = {
   category: "Web" | "SaaS" | "E-commerce" | "Mobile" | "Brand";
   cover: string;
   preview?: string; // live screenshot URL
+  hero?: string; // curated hero image
+
   description: string;
   challenge: string;
   solution: string;
@@ -32,6 +36,7 @@ export const projects: Project[] = [
     category: "Web",
     cover: "linear-gradient(135deg, #FDF2F8 0%, #FCE7F3 100%)",
     preview: shot("https://fuunailstudio.com"),
+    hero: fuuHero.url,
     description:
       "A refined booking-first website for a boutique nail studio — designed to feel as considered as the work on the table.",
     challenge:

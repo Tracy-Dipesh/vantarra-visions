@@ -106,13 +106,41 @@ function Home() {
                 >
                   <div
                     className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-border transition-transform group-hover:-translate-y-1"
-                    style={{ background: p.cover }}
+                    style={p.hero ? undefined : { background: p.cover }}
                   >
-                    <div className="absolute inset-6 rounded-xl bg-white/70 p-5 backdrop-blur">
-                      <div className="h-2 w-16 rounded bg-primary/70" />
-                      <div className="mt-3 h-4 w-3/4 rounded bg-foreground/80" />
-                      <div className="mt-2 h-4 w-1/2 rounded bg-foreground/70" />
-                    </div>
+                    {p.hero ? (
+                      <>
+                        <img
+                          src={p.hero}
+                          alt={`${p.name} — ${p.industry}`}
+                          loading="lazy"
+                          className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-[1200ms] ease-out group-hover:scale-105"
+                        />
+                        <div
+                          aria-hidden
+                          className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"
+                        />
+                        <div className="absolute left-5 top-5 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-2.5 py-1 text-[10px] font-medium uppercase tracking-widest text-white backdrop-blur">
+                          <span className="relative flex h-1.5 w-1.5">
+                            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-300 opacity-75" />
+                            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                          </span>
+                          Live
+                        </div>
+                        <div className="absolute inset-x-5 bottom-5 text-white">
+                          <div className="text-[10px] font-medium uppercase tracking-widest text-white/70">
+                            {p.industry}
+                          </div>
+                          <div className="mt-1 text-lg font-semibold leading-tight">{p.name}</div>
+                        </div>
+                      </>
+                    ) : (
+                      <div className="absolute inset-6 rounded-xl bg-white/70 p-5 backdrop-blur">
+                        <div className="h-2 w-16 rounded bg-primary/70" />
+                        <div className="mt-3 h-4 w-3/4 rounded bg-foreground/80" />
+                        <div className="mt-2 h-4 w-1/2 rounded bg-foreground/70" />
+                      </div>
+                    )}
                   </div>
                   <div className="mt-4 flex items-center justify-between">
                     <div>
