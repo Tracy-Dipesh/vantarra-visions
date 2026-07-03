@@ -105,7 +105,7 @@ function Home() {
                   className="group block"
                 >
                   <div
-                    className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-border transition-transform group-hover:-translate-y-1"
+                    className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-border bg-muted transition-transform group-hover:-translate-y-1"
                     style={p.hero ? undefined : { background: p.cover }}
                   >
                     {p.hero ? (
@@ -114,7 +114,7 @@ function Home() {
                           src={p.hero}
                           alt={`${p.name} — ${p.industry}`}
                           loading="lazy"
-                          className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-[1200ms] ease-out group-hover:scale-105"
+                          className="absolute inset-0 h-full w-full object-contain object-center transition-transform duration-[1200ms] ease-out group-hover:scale-105"
                         />
                         <div
                           aria-hidden
