@@ -36,6 +36,7 @@ export const projects: Project[] = [
     category: "Web",
     cover: "linear-gradient(135deg, #FDF2F8 0%, #FCE7F3 100%)",
     preview: shot("https://fuunailstudio.com"),
+    hero: fuuHero.url,
     description:
       "A refined booking-first website for a boutique nail studio — designed to feel as considered as the work on the table.",
     challenge:
