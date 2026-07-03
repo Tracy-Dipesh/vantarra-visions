@@ -1,4 +1,5 @@
 import fuuHero from "@/assets/fuu-hero.png.asset.json";
+import fuuPreview from "@/assets/fuu-preview.mp4.asset.json";
 
 export type Project = {
   slug: string;
@@ -8,6 +9,7 @@ export type Project = {
   category: "Web" | "SaaS" | "E-commerce" | "Mobile" | "Brand";
   cover: string;
   preview?: string; // live screenshot URL
+  previewVideo?: string; // optional walkthrough video used instead of the iframe
   hero?: string; // curated hero image
 
   description: string;
@@ -36,6 +38,7 @@ export const projects: Project[] = [
     category: "Web",
     cover: "linear-gradient(135deg, #FDF2F8 0%, #FCE7F3 100%)",
     preview: fuuHero.url,
+    previewVideo: fuuPreview.url,
     hero: fuuHero.url,
     description:
       "A refined booking-first website for a boutique nail studio — designed to feel as considered as the work on the table.",

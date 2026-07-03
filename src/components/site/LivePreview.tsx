@@ -17,10 +17,12 @@ export function LivePreview({
   url,
   name,
   poster,
+  videoSrc,
 }: {
   url: string;
   name: string;
   poster?: string;
+  videoSrc?: string;
 }) {
   const [status, setStatus] = useState<Status>("loading");
   const [cacheBust, setCacheBust] = useState(0);
@@ -96,6 +98,19 @@ export function LivePreview({
 
       {/* Viewport */}
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
+        {videoSrc ? (
+          <video
+            src={videoSrc}
+            poster={poster}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            className="absolute inset-0 h-full w-full object-cover object-top"
+          />
+        ) : (
+          <>
         {/* Poster / skeleton behind everything */}
         {poster && (
           <img
@@ -163,6 +178,8 @@ export function LivePreview({
               </a>
             </div>
           </div>
+        )}
+          </>
         )}
       </div>
     </div>
