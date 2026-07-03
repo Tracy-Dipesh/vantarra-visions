@@ -179,6 +179,8 @@ export function LivePreview({
             </div>
           </div>
         )}
+          </>
+        )}
       </div>
     </div>
   );
