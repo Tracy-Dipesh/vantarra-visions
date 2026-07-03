@@ -94,8 +94,8 @@ export function Footer() {
         <div className="mt-20 flex flex-col items-start justify-between gap-4 border-t border-background/10 pt-8 text-sm text-background/60 sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} Vantarra Technologies. All rights reserved.</p>
           <div className="flex gap-6">
-            <a href="#" className="hover:text-background">Privacy</a>
-            <a href="#" className="hover:text-background">Terms</a>
+            <a href="/privacy" className="hover:text-background">Privacy</a>
+            <a href="/terms" className="hover:text-background">Terms</a>
             <a href="mailto:hello@vantarra.tech" className="hover:text-background">hello@vantarra.tech</a>
           </div>
         </div>
