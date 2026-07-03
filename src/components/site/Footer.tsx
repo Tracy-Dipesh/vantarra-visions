@@ -38,7 +38,7 @@ export function Footer() {
           {[
             { title: "Navigation", links: [["Work", "#work"], ["Services", "#services"], ["Process", "#process"], ["FAQ", "#faq"]] },
             { title: "Services", links: [["Websites", "#services"], ["SaaS", "#services"], ["Mobile", "#services"], ["AI", "#services"]] },
-            { title: "Company", links: [["About", "#about"], ["Portfolio", "#work"], ["Contact", "#contact"], ["Careers", "#"]] },
+            { title: "Company", links: [["About", "/about"], ["Portfolio", "/work"], ["Contact", "/contact"], ["Careers", "/careers"]] },
           ].map((col) => (
             <div key={col.title}>
               <h4 className="text-xs uppercase tracking-widest text-background/50">{col.title}</h4>
