@@ -55,8 +55,6 @@ export function Hero() {
           muted
           loop
           playsInline
-          // @ts-expect-error - non-standard iOS attribute
-          "webkit-playsinline"=""
           preload="auto"
           controls={false}
           disablePictureInPicture
