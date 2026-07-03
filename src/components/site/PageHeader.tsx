@@ -29,11 +29,7 @@ export function PageHeader({ eyebrow, title, intro }: Props) {
             <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground backdrop-blur">
               <span
                 aria-hidden
-                className="inline-block h-1.5 w-1.5 rounded-full"
-                style={{
-                  background:
-                    "conic-gradient(from 210deg at 50% 50%, #2563EB, #14B8A6, #2563EB)",
-                }}
+                className="inline-block h-1.5 w-1.5 rounded-full bg-foreground"
               />
               {eyebrow}
             </span>
@@ -77,7 +73,7 @@ export function PageCTA({
         className="relative overflow-hidden rounded-2xl border border-border p-6 sm:rounded-3xl sm:p-10 lg:p-14"
         style={{
           background:
-            "radial-gradient(600px 300px at 20% 20%, oklch(0.94 0.03 240 / 0.55), transparent 60%), radial-gradient(500px 300px at 80% 80%, oklch(0.94 0.05 190 / 0.55), transparent 60%), var(--card)",
+            "radial-gradient(600px 300px at 20% 20%, oklch(0.95 0 0 / 0.7), transparent 60%), radial-gradient(500px 300px at 80% 80%, oklch(0.92 0 0 / 0.6), transparent 60%), var(--card)",
         }}
       >
         <div className="flex flex-col gap-6 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-8">

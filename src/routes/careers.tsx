@@ -41,14 +41,14 @@ function CareersPage() {
         <motion.div
           aria-hidden
           className="pointer-events-none absolute -top-40 left-1/2 -z-10 h-[600px] w-[600px] -translate-x-1/2 rounded-full opacity-30 blur-3xl"
-          style={{ background: "radial-gradient(circle, #2563EB, transparent 70%)" }}
+          style={{ background: "radial-gradient(circle, #111111, transparent 70%)" }}
           animate={{ scale: [1, 1.15, 1], opacity: [0.25, 0.4, 0.25] }}
           transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
         />
         <motion.div
           aria-hidden
           className="pointer-events-none absolute -bottom-40 right-0 -z-10 h-[500px] w-[500px] rounded-full opacity-25 blur-3xl"
-          style={{ background: "radial-gradient(circle, #14B8A6, transparent 70%)" }}
+          style={{ background: "radial-gradient(circle, #333333, transparent 70%)" }}
           animate={{ scale: [1.1, 1, 1.1], opacity: [0.2, 0.35, 0.2] }}
           transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
         />
