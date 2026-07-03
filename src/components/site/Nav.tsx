@@ -37,19 +37,21 @@ export function Nav() {
         <Link
           to="/"
           aria-label="Vantarra home"
-          className={`group inline-flex items-center gap-2.5 py-2 leading-none transition-all ${
-            light ? "text-white" : "text-foreground"
+          className={`group inline-flex items-center gap-2 rounded-full py-1.5 pl-1.5 pr-4 leading-none backdrop-blur-xl transition-all ${
+            light
+              ? "border border-white/20 bg-white/10 text-white shadow-[0_10px_40px_-20px_rgba(0,0,0,0.5)]"
+              : "border border-foreground/10 bg-background/90 text-foreground shadow-[0_10px_40px_-20px_rgba(17,24,39,0.25)]"
           }`}
         >
           <span
             aria-hidden
-            className="inline-grid h-8 w-8 shrink-0 place-items-center rounded-full transition-transform group-hover:rotate-[8deg]"
+            className="relative inline-grid h-8 w-8 shrink-0 place-items-center rounded-full transition-transform group-hover:rotate-[8deg]"
             style={{
               background:
                 "conic-gradient(from 210deg at 50% 50%, #2563EB, #14B8A6, #2563EB)",
               boxShadow: light
-                ? "inset 0 0 0 2px rgba(255,255,255,0.9)"
-                : "inset 0 0 0 2px var(--background)",
+                ? "inset 0 0 0 2px rgba(255,255,255,0.9), 0 4px 14px -4px rgba(37,99,235,0.5)"
+                : "inset 0 0 0 2px var(--background), 0 4px 14px -4px rgba(37,99,235,0.35)",
             }}
           >
             <span
@@ -62,13 +64,12 @@ export function Nav() {
             <span className="text-[15px] font-semibold tracking-[-0.01em]">Vantarra</span>
             <span
               className={`hidden text-[13px] font-normal tracking-wide sm:inline ${
-                light ? "text-white/60" : "text-muted-foreground"
+                light ? "text-white/70" : "text-muted-foreground"
               }`}
             >
               Technologies
             </span>
           </span>
-
         </Link>
 
         {/* Center pill nav */}
