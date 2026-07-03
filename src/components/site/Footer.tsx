@@ -13,10 +13,7 @@ export function Footer() {
             <div className="flex items-center gap-2.5">
               <span
                 aria-hidden
-                className="inline-block h-7 w-7 rounded-lg"
-                style={{
-                  background: "conic-gradient(from 210deg at 50% 50%, #2563EB, #14B8A6, #2563EB)",
-                }}
+                className="inline-block h-7 w-7 rounded-lg bg-background"
               />
               <span className="text-[15px] font-semibold tracking-tight">Vantarra Technologies</span>
             </div>
